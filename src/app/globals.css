@@ -99,6 +99,12 @@
     font-weight: 500;
     letter-spacing: -0.012em;
     line-height: 1.12;
+    font-optical-sizing: auto; /* let Fraunces breathe at large sizes */
+  }
+
+  /* gentle, consistent ease on every colour shift across the site */
+  a {
+    transition: color 0.4s ease;
   }
 
   ::selection {
@@ -126,10 +132,12 @@
 @layer utilities {
   /* Reusable warm reading column */
   .prose-letter p {
-    margin-bottom: 1.45em;
+    margin-bottom: 1.6em;
     color: var(--color-brown);
     font-size: 1.15rem;
     line-height: 1.95;
+    /* honour the line breaks in letter-format pieces (salutations, sign-offs) */
+    white-space: pre-line;
   }
   .prose-letter p:first-of-type::first-letter {
     font-family: var(--font-serif);

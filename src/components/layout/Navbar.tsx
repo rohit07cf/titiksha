@@ -19,6 +19,8 @@ export function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
+  const freeLeft = Math.max(0, FREE_READ_LIMIT - freeReadsUsed);
+
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 16);
     onScroll();
@@ -71,7 +73,9 @@ export function Navbar() {
         <div className="hidden items-center gap-3 md:flex">
           {hydrated && !isSubscribed && (
             <span className="text-xs text-brown-faint">
-              {Math.max(0, FREE_READ_LIMIT - freeReadsUsed)} free reads left
+              {freeLeft > 0
+                ? `${freeLeft} free ${freeLeft === 1 ? "read" : "reads"} to enjoy`
+                : "Your free reads are complete"}
             </span>
           )}
           {hydrated && user ? (

@@ -48,7 +48,7 @@ export function BlogCard({
             </span>
           )}
           {read && (
-            <span className="text-xs text-forest" aria-label="Already read">
+            <span className="text-xs italic text-forest" aria-label="Already read">
               read
             </span>
           )}
@@ -70,9 +70,9 @@ export function BlogCard({
         </span>
       </div>
 
-      {/* the gentle "read on" affordance */}
+      {/* the gentle "read on" affordance — warmer still for a return visit */}
       <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-amber-deep opacity-0 transition-all duration-500 group-hover:gap-3 group-hover:opacity-100">
-        Read this one →
+        {read ? "Read it again →" : "Read this one →"}
       </span>
     </Link>
   );

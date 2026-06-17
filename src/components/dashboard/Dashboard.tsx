@@ -98,10 +98,14 @@ export function Dashboard() {
           }
         />
         <StatCard
-          glyph="🔥"
+          glyph="🕯️"
           label="Reading streak"
           value={`${streak} ${streak === 1 ? "day" : "days"}`}
-          note={streak > 0 ? "Gently does it." : "Begin whenever you like."}
+          note={
+            streak > 0
+              ? "You kept the lamp lit. No pressure to keep it."
+              : "Whenever you're ready. There's no rush here."
+          }
         />
         <StatCard
           glyph={currentPath?.glyph ?? "🧭"}

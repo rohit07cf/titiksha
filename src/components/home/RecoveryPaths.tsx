@@ -33,8 +33,11 @@ export function RecoveryPaths() {
               <p className="mt-2 flex-1 text-pretty leading-relaxed text-brown-soft">
                 {c.blurb}
               </p>
-              <span className="mt-6 text-sm text-brown-faint">
-                {blogsByCategory(c.slug).length} readings · enter →
+              <span className="mt-6 text-sm text-brown-faint transition-all duration-500 group-hover:text-amber-deep">
+                {(() => {
+                  const n = blogsByCategory(c.slug).length;
+                  return `${n} ${n === 1 ? "reading" : "readings"} · step inside →`;
+                })()}
               </span>
             </Link>
           </Reveal>
