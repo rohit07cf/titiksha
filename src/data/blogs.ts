@@ -1,0 +1,377 @@
+import type { Blog } from "@/lib/types";
+
+// Sample library. Mock content for the prototype — original, warm, and written
+// to be read slowly.
+//
+// TODO(content/db): Replace this static array with content fetched from a CMS
+// or database once the backend exists. The shape (Blog) can stay the same.
+
+export const blogs: Blog[] = [
+  // ───────────────────────── Resilience ─────────────────────────
+  {
+    slug: "why-some-people-recover-faster",
+    title: "Why Some People Recover Faster Than Others",
+    category: "resilience",
+    moods: ["burned-out", "lost"],
+    author: "Maya Iyer",
+    readingMins: 6,
+    excerpt:
+      "It isn't grit, and it isn't luck. The difference is quieter, and far more learnable than it looks.",
+    pullQuote:
+      "Recovery is not a talent you're born with. It's a set of small mercies you learn to give yourself.",
+    paragraphs: [
+      "We like to imagine that the people who bounce back are made of something tougher than the rest of us. We picture an inner steel, a jaw set against the wind. But when you sit with people who have come through real loss and kept going, you rarely find steel. You find softness, and a particular kind of patience with themselves.",
+      "The faster recoverers are not the ones who feel less. They are the ones who let the feeling move through without arguing with it. When grief arrives, they don't demand to know how long it will stay. When fear shows up at 3 a.m., they don't take it as evidence of their own weakness. They treat their own difficult days the way they'd treat a friend's — with a cup of something warm and no lecture.",
+      "Researchers who study this call it self-compassion, but the word is clumsy for something so tender. What it really means is that you stop being your own harshest interrogator. You stop adding a second layer of suffering — the shame about the suffering — on top of the first.",
+      "There is a practical mechanism underneath this. Every hour you spend at war with your own feelings is an hour your nervous system spends braced and flooded. The bracing is exhausting, and exhaustion is what makes recovery slow. People who recover faster are, in a sense, simply spending less energy fighting themselves.",
+      "So if you are healing slower than you think you should be, consider that the timeline isn't the problem. The fighting is. You are allowed to be exactly as unwell as you are today, and to begin again tomorrow anyway. That permission, given honestly, is the closest thing to a shortcut that exists.",
+      "Start small. Tonight, when the hard thought comes, try answering it the way you'd answer someone you love: not 'what is wrong with you,' but 'of course this hurts, and you are still here.' That sentence, repeated for a season, rebuilds more than any amount of willpower.",
+    ],
+  },
+  {
+    slug: "the-psychology-of-starting-again",
+    title: "The Psychology of Starting Again",
+    category: "resilience",
+    moods: ["starting-again", "lost"],
+    author: "Devang Rao",
+    readingMins: 5,
+    excerpt:
+      "Beginnings ask more of us than endings do. Here's why the blank page feels so heavy — and how to lift it.",
+    pullQuote:
+      "You are not starting from scratch. You are starting from experience.",
+    paragraphs: [
+      "There is a particular dread that lives in the word 'again.' Starting again means admitting that the first attempt didn't hold, that the ground you thought was solid gave way. It asks you to hope a second time, which can feel more dangerous than not hoping at all.",
+      "But here is what the dread hides from you: you are not the same person who started the first time. You carry the map of where the path crumbled. The beginner who failed and the beginner who is trying again only look alike from the outside. Inside, one of them knows things the other could not have known.",
+      "Psychologists talk about the 'fresh start effect' — the way a new week, a birthday, a Monday can lend our intentions a strange new energy. We use these markers because beginnings need permission, and the calendar is generous with permission. You can borrow that energy on purpose.",
+      "The trick to starting again is to make the first step embarrassingly small. Not 'rebuild the business' but 'open the document.' Not 'heal' but 'go outside for four minutes.' The size of the step is not the point. The point is to prove to the frightened part of you that beginning does not have to hurt.",
+      "Do that enough times, and a quiet thing happens: starting stops feeling like a cliff and starts feeling like a door. And doors, unlike cliffs, are meant to be walked through.",
+    ],
+  },
+  {
+    slug: "how-to-rebuild-after-failure",
+    title: "How to Rebuild After Failure",
+    category: "resilience",
+    moods: ["rejected", "lost", "starting-again"],
+    author: "Maya Iyer",
+    readingMins: 7,
+    excerpt:
+      "Failure is loud. Rebuilding is quiet. This is a letter for the long, unglamorous middle.",
+    pullQuote: "Rebuilding is not a comeback. It is a thousand small returns.",
+    paragraphs: [
+      "Failure announces itself. It comes with a date, a moment, sometimes an audience. Rebuilding has none of that. It happens in unwitnessed Tuesdays, in the choosing to get up again when no one is keeping score. This is why rebuilding is so hard: it asks for effort in exactly the season when motivation is gone.",
+      "The first thing to know is that the collapse is not a verdict on your worth. A failed thing is information, not a sentence. The bridge fell; that tells you about the bridge, about the load, about the design — not about whether you deserve to cross rivers.",
+      "Begin by separating the loss from the meaning you've stacked on top of it. Write down what actually happened in plain, unkind-to-no-one language. 'The project ended.' 'The relationship closed.' 'I ran out of money.' Underneath the catastrophe is usually a fact, and facts are survivable in a way that catastrophes are not.",
+      "Then look for the smallest load-bearing habit you can keep. One walk. One honest meal. One page. Rebuilding is not the dramatic montage we're sold; it is the boring, holy repetition of small returns. You return to the desk. You return to the gym. You return to yourself, slightly, daily.",
+      "There will be days the structure seems no taller than yesterday. Measure in months, not mornings. Standing inside a slow rebuild, you cannot see its height — only the next brick. Trust the bricks.",
+      "And let people carry some of the weight. The myth of the lone phoenix is just that — a myth. Real rebuilding is scaffolded by friends who bring soup and ask nothing. Let them. Being helped is not the failure. Refusing help when you're drowning is.",
+      "One day, without ceremony, you'll notice the thing is standing again — different, maybe smaller, maybe far stronger. You won't be able to point to the moment it happened. That's how you'll know it was real.",
+    ],
+  },
+
+  // ───────────────────────── Neuroscience ─────────────────────────
+  {
+    slug: "what-rejection-does-to-the-brain",
+    title: "What Rejection Does to the Brain",
+    category: "neuroscience",
+    moods: ["rejected", "burned-out"],
+    author: "Dr. Anil Verma",
+    readingMins: 6,
+    excerpt:
+      "The reason a 'no' can feel like a physical blow isn't weakness. It's wiring — and understanding it helps.",
+    pullQuote:
+      "Your brain processes social rejection in the same regions it processes a burn. The pain is not imagined.",
+    paragraphs: [
+      "When someone turns away from us — a job, a lover, a friend who goes quiet — the hurt can feel startlingly physical. We say things like 'it stung' or 'it was a gut punch,' and we assume we're being dramatic. We are not. Brain imaging shows that social rejection lights up the anterior cingulate cortex and the insula, the very regions that register physical pain.",
+      "This is not a design flaw. For most of human history, belonging to the group was survival itself. To be cast out was to face the cold and the dark alone. So evolution did something elegant and merciless: it wired social pain into the same alarm system as bodily injury, to make sure we'd never wander too far from the fire.",
+      "Which means that when rejection knocks the wind out of you, you are not being weak or oversensitive. You are running ancient, protective software. The ache is your brain doing exactly what it was built to do. Knowing this won't erase the pain, but it can loosen the shame that usually rides alongside it.",
+      "There is also relief in the timeline. Studies on emotional forecasting find that we consistently overestimate how long bad feelings will last. The rejection feels permanent; it almost never is. The same brain that sounds the alarm also, quietly, turns it off — usually sooner than we fear.",
+      "So be tender with yourself in the first hours of a no. Treat it like a small wound: warmth, rest, a trusted voice, no major decisions. You wouldn't run a marathon on a sprained ankle. Don't ask your heart to, either.",
+    ],
+  },
+  {
+    slug: "why-uncertainty-feels-so-painful",
+    title: "Why Uncertainty Feels So Painful",
+    category: "neuroscience",
+    moods: ["lost", "burned-out"],
+    author: "Dr. Anil Verma",
+    readingMins: 5,
+    excerpt:
+      "We can endure bad news better than no news. The brain would rather suffer than not know — and there's a reason.",
+    pullQuote:
+      "The mind treats uncertainty as a threat to be solved, even when there is nothing to solve.",
+    paragraphs: [
+      "Here is a strange fact about being human: we often handle a known disaster better than an unknown maybe. In one well-known study, people who were told they had a 50% chance of receiving an electric shock were more stressed than those told they would definitely be shocked. Certainty, even of something bad, calmed them. The maybe is what tortured them.",
+      "Your brain is, above all, a prediction machine. It spends its days quietly guessing what comes next so it can keep you safe. When the future refuses to resolve into a prediction, the machine keeps running, searching, churning. That churning is what we feel as anxiety. It isn't a sign that something is wrong with you. It's a sign that the machine is doing its job in a situation it can't finish.",
+      "This is why waiting — for results, for a reply, for a diagnosis — can be so much harder than the result itself. The mind cannot file an open question away. It leaves the tab running in the background, draining you.",
+      "You can't always end the uncertainty, but you can stop demanding that your brain resolve the unresolvable. When you catch yourself rehearsing every branch of the future, try naming it gently: 'I'm in the not-knowing again.' Naming it returns a sliver of control to you, because now you're observing the churn instead of being swept along by it.",
+      "And give the prediction machine smaller things to chew on. A walk you can plan. A meal you can make. Tasks with clear ends. They won't answer the big question, but they remind the brain that some things, at least, still resolve — and that's enough to take the edge off the wait.",
+    ],
+  },
+  {
+    slug: "the-neuroscience-of-persistence",
+    title: "The Neuroscience of Persistence",
+    category: "neuroscience",
+    moods: ["starting-again", "hopeful"],
+    author: "Dr. Lina Mathur",
+    readingMins: 6,
+    excerpt:
+      "Persistence isn't a moral virtue you either have or lack. It's a circuit — and circuits can be trained.",
+    pullQuote:
+      "Every time you continue when it would be easier to quit, you are physically reinforcing the part of you that continues.",
+    paragraphs: [
+      "We tend to talk about persistence as character: some people have it, some don't, and the ones who don't should feel bad about it. But the brain tells a kinder, more useful story. Persistence is closer to a trained pathway than a fixed trait — and pathways respond to practice.",
+      "Deep in the brain sits a small region researchers have nicknamed, half-seriously, the 'tenacity' area — part of the anterior midcingulate cortex. In studies, it grows more active, and even larger, in people who keep doing hard things they'd rather avoid. Marathoners have it. So do people who keep dieting against their cravings. It appears to be the seat of the will to continue.",
+      "The remarkable part is that this region seems to strengthen specifically when you do something difficult that you don't want to do. Not the things you enjoy — those don't count. The friction is the point. Every reluctant continuation is a small deposit into the account of your future persistence.",
+      "This reframes the bad days entirely. The morning you drag yourself to the work you're dreading is not a morning you merely survived. It is a morning you trained. You were not just enduring the difficulty; you were becoming someone for whom difficulty is more endurable.",
+      "So you don't need to feel motivated to build persistence. You need to act slightly before the motivation arrives, in the small gap where it would be easier to stop. Do that often enough, and the circuit thickens, and the next hard thing meets a stronger version of you.",
+    ],
+  },
+
+  // ───────────────────────── Underdog Stories ─────────────────────────
+  {
+    slug: "the-people-who-won-late",
+    title: "The People Who Won Late",
+    category: "underdog-stories",
+    moods: ["rejected", "starting-again", "hopeful"],
+    author: "Priya Nair",
+    readingMins: 6,
+    excerpt:
+      "The world loves a prodigy. But the longer story belongs to the late bloomers — and there are more of them than you think.",
+    pullQuote: "Being behind and being finished are not the same thing.",
+    paragraphs: [
+      "Our culture is intoxicated by the early winner — the founder at nineteen, the genius who arrives fully formed. We rarely tell the other story, which is by far the more common one: the people who won late, after the world had quietly written them off.",
+      "There is the painter who sold almost nothing until her sixties and is now in every museum. The novelist rejected so many times he kept the letters in a box, who published at last in middle age. The runner who didn't find his distance until his thirties. We forget them because their timelines embarrass our myths. But they are the rule, not the exception.",
+      "What the late winners share is not talent that arrived late — it's permission they refused to revoke. They kept allowing themselves to be beginners long after the culture said the window had closed. They treated 'too late' as an opinion, not a fact.",
+      "If you feel behind, it's worth asking: behind whom, and on whose schedule? The timeline you're measuring against is usually a story you absorbed, not a law you agreed to. Lives don't actually run on the same clock. Some flowers open in spring; some open in the long light of autumn, and no one calls the autumn ones late.",
+      "The quiet danger is not failing early. It's deciding, somewhere in your thirties or forties, that the verdict is in. It almost never is. The box of rejection letters and the museum wall belong to the same person. The only thing that connected them was that she didn't stop.",
+    ],
+  },
+  {
+    slug: "why-underdogs-become-dangerous",
+    title: "Why Underdogs Become Dangerous",
+    category: "underdog-stories",
+    moods: ["rejected", "hopeful"],
+    author: "Priya Nair",
+    readingMins: 5,
+    excerpt:
+      "There is a strange freedom in being counted out — and the people who find it become very hard to stop.",
+    pullQuote:
+      "When you have nothing left to protect, you have nothing left to fear.",
+    paragraphs: [
+      "Everyone roots for the underdog, but few people understand why underdogs are actually formidable. We assume they win on sympathy or luck. The truth is more interesting: being underestimated is a tactical advantage, and being counted out is a kind of liberation.",
+      "The favorite plays not to lose. They have a reputation to defend, a ranking to protect, an image to keep intact. Every move is shadowed by the fear of falling. The underdog carries none of that weight. They have already been written off, and there is a strange, fierce freedom in that. When the worst has already been said about you, you stop flinching.",
+      "This is why a team with nothing to lose plays loose and inventive, while the favorite plays tight and afraid. Fear narrows you. Freedom widens you. The underdog can try the audacious thing precisely because no one expects it to work, including, sometimes, themselves.",
+      "If life has counted you out lately, notice what it has also handed you: a clean slate of expectation. No one is watching for you to slip, because no one is watching. That obscurity is not an insult. It is room to experiment, to be bad at things on the way to being good, to swing without an audience holding its breath.",
+      "The underdogs who become dangerous are the ones who stop experiencing 'nothing to lose' as despair and start experiencing it as fuel. Same fact, different posture. The favorite guards a lead. You get to chase.",
+    ],
+  },
+  {
+    slug: "the-quiet-power-of-being-counted-out",
+    title: "The Quiet Power of Being Counted Out",
+    category: "underdog-stories",
+    moods: ["rejected", "lost"],
+    author: "Sahil Mehta",
+    readingMins: 6,
+    excerpt:
+      "Being overlooked feels like a wound. Sometimes it's a hiding place where something strong can grow undisturbed.",
+    pullQuote: "What grows in the shade is often what survives the drought.",
+    paragraphs: [
+      "To be counted out is one of the lonelier human experiences. The room moves on without you. The invitations stop. People's eyes slide past as if you've already left. It is easy, in that overlooked place, to believe you have become nothing.",
+      "But there is a second story hidden in the first. When the spotlight leaves, so does the pressure of being watched. And things grow in that shade that could never have grown in the glare — skills practiced badly without witnesses, ideas pursued without applause, a self rebuilt without an audience grading every draft.",
+      "Some of the most resilient things in nature grow exactly where nothing was supposed to. Moss on the north face. Wildflowers in the cracks of abandoned lots. They are not weaker for having grown unwatched. They are tougher, because they learned to live without the easy conditions.",
+      "If you are in the overlooked season now, try a gentler interpretation than the one despair offers. You have been given quiet — costly, painful quiet, but quiet nonetheless. What could you build in it that the noticed version of you was too busy or too watched to build?",
+      "The world has a habit of looking away and then, years later, looking back, startled, at what grew while it wasn't paying attention. Let it. You were never nothing in the shade. You were becoming, undisturbed.",
+    ],
+  },
+
+  // ───────────────────────── Motivation ─────────────────────────
+  {
+    slug: "why-motivation-disappears-after-three-days",
+    title: "Why Motivation Disappears After Three Days",
+    category: "motivation",
+    moods: ["burned-out", "starting-again"],
+    author: "Devang Rao",
+    readingMins: 5,
+    excerpt:
+      "You start strong, and by day four it's gone. This is not a character flaw. It's exactly how motivation is built to behave.",
+    pullQuote:
+      "Motivation is a guest. Discipline is the house that stays standing when the guest leaves.",
+    paragraphs: [
+      "It always begins the same way. A surge of clarity, a clean new plan, two or three days of glorious momentum. And then, around the fourth day, the fire just… goes out. We tend to read this as personal failure: I am someone who can't follow through. But the pattern is so universal that it can't be about you. It's about how motivation actually works.",
+      "Motivation is largely a chemical event — a wash of dopamine that accompanies a new and exciting prospect. The keyword is new. The brain rewards novelty, and a fresh goal is intensely novel for a few days. Then the novelty wears off, the dopamine recedes, and the same task that felt thrilling on Monday feels like a chore by Thursday. Nothing has gone wrong. The chemistry simply did what chemistry does.",
+      "The mistake is to wait for the feeling to come back. It will, in flashes, but never reliably, and never on the days you most need it. People who build lasting things don't have more motivation than you. They've simply stopped depending on it.",
+      "What they rely on instead is structure: a fixed time, a small action, a cue that doesn't require feeling inspired. The gym bag by the door. The two-minute version of the habit. The appointment with yourself that you keep the way you'd keep one with a friend. Structure carries you across the days motivation skips.",
+      "So when day four arrives and the fire is gone, don't take it as a verdict. Take it as the predictable weather it is. Show up small, without the feeling. The feeling was never the foundation. You are.",
+    ],
+  },
+  {
+    slug: "stop-waiting-to-feel-ready",
+    title: "Stop Waiting to Feel Ready",
+    category: "motivation",
+    moods: ["lost", "starting-again"],
+    author: "Devang Rao",
+    readingMins: 4,
+    excerpt:
+      "Readiness is not a feeling that arrives before the leap. It's a feeling you earn on the way down.",
+    pullQuote: "You will not feel ready. You will feel ready-ish, and then you will begin.",
+    paragraphs: [
+      "There is a quiet lie that costs people years: the belief that one day you will wake up feeling ready. Ready to start the thing, leave the thing, say the thing, become the thing. So you wait. You prepare a little more. You tell yourself that when the confidence arrives, you'll move.",
+      "But confidence does not work that way. It is not the fuel you load before the journey — it is the residue the journey leaves behind. You don't feel ready and then act. You act, badly and afraid, and the acting slowly manufactures the readiness you were waiting for.",
+      "Watch anyone who has done a hard, brave thing and they will tell you the same secret: they did it scared. The fear didn't lift first. They simply stopped requiring its permission. Courage was never the absence of fear; it was movement that refused to wait for fear to leave the room.",
+      "So lower the bar from 'ready' to 'willing.' You don't need to feel ready to send the message, open the document, book the appointment. You only need to be willing to feel a little unready and do it anyway. The readiness is on the other side, where it has always been, waiting for you to arrive.",
+    ],
+  },
+  {
+    slug: "discipline-is-recovery-from-yesterday",
+    title: "Discipline Is Recovery From Yesterday",
+    category: "motivation",
+    moods: ["burned-out", "starting-again"],
+    author: "Maya Iyer",
+    readingMins: 5,
+    excerpt:
+      "We treat discipline as punishment. What if it's the opposite — the gentlest way to keep a promise to yourself?",
+    pullQuote:
+      "Discipline isn't the whip. It's the hand that helps you up the morning after a fall.",
+    paragraphs: [
+      "The word 'discipline' arrives carrying centuries of baggage — rulers, punishment, the cold voice that says you are lazy and must be forced. No wonder we resist it. We imagine discipline as a hard man standing over us, disappointed. But there is a warmer way to understand it, and it changes everything.",
+      "Discipline, at its kindest, is simply the practice of returning. You made a promise to yourself — to write, to rest, to move, to call your mother. Yesterday you broke it, as humans do. Discipline is not the cruelty that punishes the break. It is the gentleness that goes back today, without a speech, and keeps the promise anyway.",
+      "Seen this way, every disciplined act is an act of recovery. You are recovering from yesterday's lapse, today's reluctance, the long erosion of a hard week. The disciplined person is not someone who never falls. They are someone who has simply gotten good at the un-dramatic return.",
+      "This matters because the harsh version of discipline burns out. You cannot whip yourself toward a life you love. But you can keep gently coming back, and coming back, until the coming-back becomes who you are. The softness is not the weakness in the system. It's the reason the system lasts.",
+      "Tomorrow you will fall short of something. Let discipline be the warm thing that meets you there — not the judge, but the friend who says, simply: 'Alright. Again.'",
+    ],
+  },
+
+  // ───────────────────────── Inspiration ─────────────────────────
+  {
+    slug: "a-letter-to-someone-starting-again",
+    title: "A Letter to Someone Starting Again",
+    category: "inspiration",
+    moods: ["starting-again", "lost", "rejected"],
+    author: "The Titiksha Letters",
+    readingMins: 4,
+    excerpt:
+      "If today is a beginning you didn't choose, this one is for you. Read it slowly.",
+    pullQuote: "You are not back at the start. You are back, with everything you learned.",
+    paragraphs: [
+      "Dear you,\n\nI don't know what ended. A job, a marriage, a version of your life you were sure would last. I only know that you are here, at the foot of a beginning you didn't ask for, and that it is heavier than anyone watching can see.",
+      "I want to tell you something the noise won't: you are not starting over. 'Over' implies the slate is blank, that everything you lived counted for nothing. But you are carrying it all — the lessons, the scar tissue, the things you now know that you'd have given anything to know before. You are not starting from zero. You are starting from experience, which is a much warmer place to begin.",
+      "Go slowly. There is no medal for sprinting through grief, and no shame in needing months. The world will tell you to bounce back, as if you were made of rubber. You are not. You are made of something that mends — slower than rubber, but far stronger once it sets.",
+      "And on the days you can't see any path forward, do just one small, kind thing for the person you'll be next month. Drink the water. Open the window. Take the walk. They will be so grateful you didn't give up on them while they were too tired to fight for themselves.\n\nYou are becoming. Keep going.\n\nWith warmth,\nTitiksha",
+    ],
+  },
+  {
+    slug: "the-beauty-of-not-quitting",
+    title: "The Beauty of Not Quitting",
+    category: "inspiration",
+    moods: ["burned-out", "hopeful"],
+    author: "The Titiksha Letters",
+    readingMins: 5,
+    excerpt:
+      "Not the dramatic, fist-in-the-air kind. The quiet kind — the showing up again on the gray, ordinary morning.",
+    pullQuote:
+      "Most victories are invisible. They look exactly like an ordinary person doing an ordinary thing, again.",
+    paragraphs: [
+      "We've been sold a loud picture of perseverance — the montage, the music swelling, the triumphant return. But real not-quitting almost never looks like that. It looks like a tired person sitting back down at the same desk on a gray morning when no one would have blamed them for staying in bed.",
+      "There is a strange, undecorated beauty in this. The world celebrates the finish line, but the finish line is just the last of ten thousand un-photographed mornings. Every one of those mornings was a small refusal to disappear. Strung together, the refusals become a life. The beauty was in the stringing, not the finishing.",
+      "Not-quitting is rarely heroic in the moment. In the moment it feels like nothing — like just doing the boring next thing. You don't get applause for it. You often don't even get to feel proud of it. You only get to do it, quietly, and then again tomorrow.",
+      "But step back far enough and you'll see what the daily nothing was building. The person who didn't quit and the person who 'made it' are the same person, viewed from different distances. There was never a separate event called success. There was only the not-quitting, accumulating, until one day it had a shape.",
+      "So if today all you did was not quit — if you simply stayed in the game by the thinnest margin — understand that this was not nothing. This was the entire thing, happening in the only way it ever actually happens.",
+    ],
+  },
+  {
+    slug: "you-are-not-behind-you-are-becoming",
+    title: "You Are Not Behind, You Are Becoming",
+    category: "inspiration",
+    moods: ["lost", "hopeful", "starting-again"],
+    author: "The Titiksha Letters",
+    readingMins: 4,
+    excerpt:
+      "The feeling of being behind is almost always a comparison in disguise. Here's how to set it down.",
+    pullQuote: "There is no race. There was never a race. There is only your becoming.",
+    paragraphs: [
+      "The feeling arrives uninvited, usually late at night or scrolling through someone else's highlights: everyone is ahead of you. They have the house, the title, the family, the settled certainty you can't seem to find. You are behind, and the gap is widening, and it's too late to close it.",
+      "But notice what that feeling is actually made of. 'Behind' requires a track, a fixed direction everyone is supposedly running in the same order. And that track does not exist. It's a story stitched together from other people's edited moments, measured against a finish line nobody can agree on. You are comparing your unfiltered insides to their curated outsides, and calling the difference your failure.",
+      "Lives are not laps. They are not even the same race. The person who 'has it together' at thirty may unravel at forty; the one who feels hopelessly behind at thirty-five may be quietly assembling the exact thing they'll be known for at fifty. There is no leaderboard. There is only each person, becoming what they're becoming, at the pace their particular life requires.",
+      "So when the behind-feeling comes, try trading the word. Not 'I am behind,' but 'I am becoming.' One is a verdict; the other is a verb. One ends the story; the other keeps it open. You were never behind. You were always, only, on your way.",
+    ],
+  },
+
+  // ───────────────────────── Reading ─────────────────────────
+  {
+    slug: "books-that-help-you-recover",
+    title: "Books That Help You Recover",
+    category: "reading",
+    moods: ["burned-out", "lost"],
+    author: "Sahil Mehta",
+    readingMins: 5,
+    excerpt:
+      "Not self-help with a megaphone. The quiet books — the ones that sit beside you and don't ask you to be okay yet.",
+    pullQuote:
+      "The right book at the right time doesn't fix you. It keeps you company until you can fix yourself.",
+    paragraphs: [
+      "When you're recovering — from loss, burnout, a season that took more than it gave — the last thing you need is a book shouting solutions at you. The cheerful, ten-steps-to-your-best-life kind can actually deepen the loneliness, because they speak to a version of you that has the energy to optimize, and that version is currently unavailable.",
+      "What helps instead is a quieter shelf. Books that don't try to lift you out of the feeling but climb down into it and sit with you. A memoir written by someone who survived the same dark and reports back, honestly, that it was survivable. A novel slow enough to match your slowed-down mind. Poetry you can read one page of and put down.",
+      "There is real science under this comfort. Reading has been shown to lower stress more reliably than a walk or a cup of tea, and even modest amounts of literary fiction strengthen our capacity for empathy — including, crucially, empathy for ourselves. A book is a borrowed nervous system, briefly calmer than your own, and you get to sync to it.",
+      "So choose gently. In a hard season, you are allowed to abandon the book that isn't helping and reach for the one that does. You don't owe any book a finish. The goal is not to read impressively. The goal is to be accompanied.",
+      "Keep one on the nightstand — not as an assignment, but as a small, reliable companion for the 3 a.m. hours. The right book at the right time won't repair your life. It will simply stay, page after page, until the morning comes. Sometimes that's exactly enough.",
+    ],
+  },
+  {
+    slug: "why-reading-changes-your-inner-voice",
+    title: "Why Reading Changes Your Inner Voice",
+    category: "reading",
+    moods: ["burned-out", "hopeful"],
+    author: "Sahil Mehta",
+    readingMins: 6,
+    excerpt:
+      "The voice in your head wasn't born harsh. It was taught. And it can be re-taught, one good sentence at a time.",
+    pullQuote:
+      "You absorb the voices you spend time with. Choose to spend time with gentle ones.",
+    paragraphs: [
+      "There is a voice in your head that narrates your life — comments on your choices, replays your embarrassments, predicts your futures. For many people, that voice is cruel in a way they'd never tolerate from another person. We rarely ask where it learned to speak like that. But it learned somewhere, from someone, and that means it can learn again.",
+      "Your inner voice is, in large part, an echo. It's assembled from every voice you've spent significant time with — parents, teachers, the friends who shaped you, the culture you swam in. If those voices were impatient or unkind, the echo will be too. We don't author our inner narrator from scratch. We inherit it.",
+      "This is where reading does its quiet, almost magical work. When you read, you spend hours inside another person's way of seeing — their rhythms, their mercy, their attention to small beauties. Read enough writers who notice gently, and you slowly begin to notice gently. The voice on the page becomes, over months, a thread woven into the voice in your head.",
+      "It works because reading is the most intimate form of attention we have. For the length of a book, you think someone else's thoughts in something close to their own words. You try on their inner voice. And the ones we try on long enough, we tend to keep.",
+      "So if your inner narrator has grown harsh, you are not stuck with it. You can apprentice yourself to kinder voices — writers who are tender with their characters and, by extension, will teach you to be tender with yourself. Read them slowly. Underline the gentle lines. You are not just reading. You are choosing the voice you'll think in.",
+      "Give it a season and listen for the shift: the 3 a.m. thought that arrives, for once, in a softer tone. That softness was on a page first. You read it into yourself.",
+    ],
+  },
+  {
+    slug: "how-biographies-build-resilience",
+    title: "How Biographies Build Resilience",
+    category: "reading",
+    moods: ["rejected", "lost", "starting-again"],
+    author: "Priya Nair",
+    readingMins: 5,
+    excerpt:
+      "Every admired life, read closely, is mostly setbacks. Biographies hand you the one thing your own story hides: the middle.",
+    pullQuote:
+      "You are comparing your messy middle to everyone else's polished ending. Biographies give the middles back.",
+    paragraphs: [
+      "When we look at the people we admire, we see them at their summit — the prize, the legacy, the finished achievement. We almost never see the decades of doubt, rejection, and near-quitting that came first. This creates a quiet cruelty: we compare our own unfinished, failure-strewn middle to everyone else's polished ending, and conclude that we alone are struggling.",
+      "Biographies are the cure for this distortion, because a good biography refuses to skip the middle. It makes you live through the years before anyone believed in the person — the manuscripts rejected, the businesses collapsed, the long stretches where the future hero looked, by every available measure, like a failure. You watch them not know how it ends, the same way you don't know how yours ends.",
+      "Reading those middles does something durable to you. It quietly recalibrates your sense of what struggle means. The setback you're inside stops looking like proof that you're not cut out for it, and starts looking like the ordinary texture of any worthwhile path. Everyone who got anywhere walked through a stretch that felt exactly this uncertain.",
+      "There is a particular comfort in reading about someone's worst year and knowing, as they could not, that they made it through. It teaches your nervous system, by repetition, that this-too is survivable — that the darkest chapter is rarely the last one. Resilience, it turns out, can be borrowed from the lives of people who already did the surviving.",
+      "So when you feel like the only one who's struggling, read the long, honest account of a life you admire. You'll find, on nearly every page, the thing you needed: company in the middle, and proof that the middle is not the end.",
+    ],
+  },
+];
+
+// ── Helpers ──────────────────────────────────────────────────────────
+export const blogBySlug = Object.fromEntries(
+  blogs.map((b) => [b.slug, b]),
+) as Record<string, Blog>;
+
+export function blogsByCategory(category: Blog["category"]): Blog[] {
+  return blogs.filter((b) => b.category === category);
+}
+
+/** A small, hand-picked set for the landing page. */
+export const featuredSlugs = [
+  "why-some-people-recover-faster",
+  "a-letter-to-someone-starting-again",
+  "what-rejection-does-to-the-brain",
+  "the-people-who-won-late",
+];
+
+export const featuredBlogs = featuredSlugs.map((s) => blogBySlug[s]);

@@ -1,0 +1,160 @@
+@import "tailwindcss";
+
+/*
+  Titiksha — a warm reading sanctuary.
+  The whole atmosphere lives here: cream paper, amber candlelight, muted ink,
+  forest calm, and slow, breathing motion. Nothing harsh, nothing cold.
+*/
+
+@theme {
+  /* — Warm palette — */
+  --color-cream: #faf4e8;        /* page background — soft lamplit paper */
+  --color-cream-deep: #f4ead7;   /* lower gradient pool */
+  --color-sand: #efe3cf;         /* section bands */
+  --color-paper: #fffdf7;        /* cards — the page of a letter */
+  --color-paper-warm: #fbf3e3;   /* secondary cards */
+
+  --color-amber: #c98a3c;        /* highlights, primary CTA — candlelight */
+  --color-amber-deep: #a96f2b;   /* hover / pressed */
+  --color-amber-soft: #ecc987;   /* glows, soft fills */
+
+  --color-brown: #463a2e;        /* body ink */
+  --color-brown-soft: #6f6051;   /* secondary text */
+  --color-brown-faint: #9a8a78;  /* hints, captions, borders */
+
+  --color-forest: #4d6a53;       /* accents, links, growth */
+  --color-forest-deep: #3a5340;  /* hover accents */
+  --color-forest-soft: #d7e1d4;  /* soft green fills */
+
+  --color-clay: #b9624a;         /* rare warm-rust accent for moods */
+
+  /* — Type — */
+  --font-serif: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  /* — Soft, layered shadows (never hard) — */
+  --shadow-soft: 0 8px 30px -12px rgba(70, 58, 46, 0.18);
+  --shadow-lift: 0 18px 50px -18px rgba(70, 58, 46, 0.28);
+  --shadow-glow: 0 0 60px -10px rgba(236, 201, 135, 0.45);
+
+  /* — Slow, breathing motion — */
+  --animate-breathe: breathe 9s ease-in-out infinite;
+  --animate-float: float 11s ease-in-out infinite;
+  --animate-fade-up: fade-up 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-fade-in: fade-in 1.4s ease both;
+  --animate-drift: drift 26s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  0%, 100% { transform: scale(1); opacity: 0.92; }
+  50% { transform: scale(1.035); opacity: 1; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(3%, -2%) scale(1.05); }
+  66% { transform: translate(-2%, 2%) scale(0.98); }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: light;
+  }
+
+  body {
+    background-color: var(--color-cream);
+    /* a gentle warm wash, like late-afternoon light across a desk */
+    background-image:
+      radial-gradient(1200px 600px at 78% -8%, rgba(236, 201, 135, 0.30), transparent 60%),
+      radial-gradient(900px 700px at 8% 8%, rgba(215, 225, 212, 0.35), transparent 55%),
+      linear-gradient(180deg, var(--color-cream) 0%, var(--color-cream-deep) 100%);
+    background-attachment: fixed;
+    color: var(--color-brown);
+    font-family: var(--font-sans);
+    font-feature-settings: "kern", "liga", "calt";
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    line-height: 1.7;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    color: var(--color-brown);
+    font-weight: 500;
+    letter-spacing: -0.012em;
+    line-height: 1.12;
+  }
+
+  ::selection {
+    background: var(--color-amber-soft);
+    color: var(--color-brown);
+  }
+
+  /* a soft, unobtrusive focus ring — visible but never jarring */
+  :focus-visible {
+    outline: 2px solid var(--color-forest);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  /* gentle, candle-thin scrollbar */
+  ::-webkit-scrollbar { width: 11px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-amber-soft);
+    border: 3px solid var(--color-cream);
+    border-radius: 999px;
+  }
+}
+
+@layer utilities {
+  /* Reusable warm reading column */
+  .prose-letter p {
+    margin-bottom: 1.45em;
+    color: var(--color-brown);
+    font-size: 1.15rem;
+    line-height: 1.95;
+  }
+  .prose-letter p:first-of-type::first-letter {
+    font-family: var(--font-serif);
+    font-size: 3.4rem;
+    line-height: 0.8;
+    float: left;
+    padding: 0.08em 0.12em 0 0;
+    color: var(--color-amber-deep);
+  }
+
+  .text-balance { text-wrap: balance; }
+  .text-pretty { text-wrap: pretty; }
+
+  /* Subtle paper grain, applied via overlay element */
+  .grain {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+/* Honour the wish to be still */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
