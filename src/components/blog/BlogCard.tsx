@@ -2,8 +2,7 @@
 
 import Link from "next/link";
 import type { Blog } from "@/lib/types";
-import { categoryBySlug } from "@/data/categories";
-import { Tag } from "@/components/ui/Tag";
+import { categoryBySlug, accentDot } from "@/data/categories";
 import { useApp } from "@/context/AppContext";
 import { cx } from "@/lib/cx";
 
@@ -29,19 +28,18 @@ export function BlogCard({
       )}
     >
       <div className="mb-5 flex items-center justify-between gap-3">
-        <Tag accent={category.accent}>{category.name}</Tag>
-        <div className="flex items-center gap-3 font-mono text-[0.62rem] uppercase tracking-[0.14em]">
-          {saved && (
-            <span className="text-amber" aria-label="Saved">
-              Saved
-            </span>
-          )}
-          {read && (
-            <span className="text-forest" aria-label="Already read">
-              Read
-            </span>
-          )}
-        </div>
+        <span className="inline-flex items-center gap-2 font-mono text-[0.62rem] uppercase tracking-[0.16em] text-brown-soft">
+          <span aria-hidden className={cx("h-[7px] w-[7px] rounded-full", accentDot[category.accent])} />
+          {category.name}
+        </span>
+        {(saved || read) && (
+          <span
+            className="font-mono text-[0.62rem] uppercase tracking-[0.12em] text-amber"
+            aria-label={saved ? "Saved" : "Already read"}
+          >
+            {saved ? "Saved" : "Read"}
+          </span>
+        )}
       </div>
 
       <h3 className="text-balance font-serif text-[1.4rem] leading-snug text-brown transition-colors duration-300 group-hover:text-amber">
@@ -52,9 +50,9 @@ export function BlogCard({
         {blog.excerpt}
       </p>
 
-      <div className="mt-6 flex items-center justify-between border-t border-line pt-4 font-mono text-[0.66rem] uppercase tracking-[0.12em] text-brown-faint">
+      <div className="mt-6 flex items-center justify-between font-mono text-[0.66rem] uppercase tracking-[0.12em] text-brown-faint">
         <span>{blog.author}</span>
-        <span>{blog.readingMins} min</span>
+        <span>{blog.readingMins} min read</span>
       </div>
     </Link>
   );

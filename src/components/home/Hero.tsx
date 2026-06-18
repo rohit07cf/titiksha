@@ -16,8 +16,9 @@ export function Hero() {
         </h1>
 
         <p className="animate-fade-up mt-6 max-w-xl text-balance text-lg leading-relaxed text-brown-soft [animation-delay:200ms] sm:text-xl">
-          Stories and science for people rebuilding themselves. Settle in, slow
-          your breathing, and stay a while.
+          Letters, stories, and science for the days you feel burned out,
+          rejected, lost, or ready to begin again. A private recovery library —
+          not another feed.
         </p>
 
         <div className="animate-fade-up mt-10 flex flex-col items-center gap-4 [animation-delay:400ms] sm:flex-row">
@@ -30,7 +31,7 @@ export function Hero() {
         </div>
 
         <p className="animate-fade-in mt-8 font-mono text-[0.7rem] uppercase tracking-[0.16em] text-brown-faint [animation-delay:700ms]">
-          Three full reads, free — no account needed to begin
+          Three full reads, free — no account needed to begin.
         </p>
       </div>
     </section>
