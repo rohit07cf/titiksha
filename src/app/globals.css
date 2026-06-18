@@ -86,6 +86,39 @@
   66% { transform: translate(-2%, 2%) scale(0.98); }
 }
 
+/* — Reading-complete celebration: a wax seal pressed onto the finished letter — */
+@keyframes tkSeal {
+  0%   { opacity: 0; transform: scale(2.1) translateY(-26px) rotate(-11deg); }
+  48%  { opacity: 1; transform: scale(0.86) rotate(3.5deg); }
+  68%  { transform: scale(1.08) rotate(-1.5deg); }
+  84%  { transform: scale(0.98) rotate(0.5deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0); }
+}
+@keyframes tkRing {
+  0%   { opacity: 0.6; transform: translate(-50%, -50%) scale(0.16); }
+  100% { opacity: 0;   transform: translate(-50%, -50%) scale(var(--ringMax, 7)); }
+}
+@keyframes tkMote {
+  0%   { opacity: 0; transform: translate(-50%, -50%) translate(0, 0) scale(0.3) rotate(0); }
+  13%  { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -50%) translate(var(--dx), var(--dy)) scale(1) rotate(var(--rot, 90deg)); }
+}
+@keyframes tkFall {
+  0%   { opacity: 0;    transform: translateY(-12vh) translateX(0) rotate(0); }
+  9%   { opacity: 0.95; }
+  88%  { opacity: 0.95; }
+  100% { opacity: 0;    transform: translateY(112vh) translateX(var(--sway, 0px)) rotate(var(--spin, 200deg)); }
+}
+@keyframes tkGlow {
+  0%   { opacity: 0;   transform: translate(-50%, -50%) scale(0.3); }
+  40%  { opacity: 0.5; }
+  100% { opacity: 0;   transform: translate(-50%, -50%) scale(2.4); }
+}
+@keyframes tkSealRise {
+  0%   { opacity: 0; transform: translateY(18px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;

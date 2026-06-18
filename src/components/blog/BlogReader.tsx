@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import type { Blog } from "@/lib/types";
 import { categoryBySlug } from "@/data/categories";
@@ -10,6 +10,7 @@ import { Tag } from "@/components/ui/Tag";
 import { ReadingProgress } from "@/components/blog/ReadingProgress";
 import { Paywall } from "@/components/blog/Paywall";
 import { BlogCard } from "@/components/blog/BlogCard";
+import { ReadingCelebration } from "@/components/blog/ReadingCelebration";
 import { cx } from "@/lib/cx";
 
 // How many opening paragraphs everyone may read before the gentle gate.
@@ -17,10 +18,15 @@ const FREE_PARAGRAPHS = 2;
 
 export function BlogReader({ blog }: { blog: Blog }) {
   const category = categoryBySlug[blog.category];
-  const { canRead, markRead, toggleSave, isSaved, hydrated, freeReadsLeft } = useApp();
+  const { canRead, markRead, toggleSave, isSaved, hydrated, freeReadsLeft, streak } =
+    useApp();
 
   const [allowed, setAllowed] = useState<boolean | null>(null);
   const saved = hydrated && isSaved(blog.slug);
+
+  const finishRef = useRef<HTMLDivElement | null>(null);
+  const [celebrating, setCelebrating] = useState(false);
+  const celebratedRef = useRef(false);
 
   // Decide access once state has hydrated, then record the read if allowed.
   useEffect(() => {
@@ -30,6 +36,32 @@ export function BlogReader({ blog }: { blog: Blog }) {
     if (ok) markRead(blog.slug);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [hydrated, blog.slug]);
+
+  // Let each new article celebrate exactly once.
+  useEffect(() => {
+    celebratedRef.current = false;
+    setCelebrating(false);
+  }, [blog.slug]);
+
+  // When a full reader reaches the closing card, press the seal.
+  useEffect(() => {
+    if (allowed !== true) return;
+    const el = finishRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting && !celebratedRef.current) {
+          celebratedRef.current = true;
+          setCelebrating(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.3 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [allowed, blog.slug]);
 
   const moreInPath = blogsByCategory(blog.category)
     .filter((b) => b.slug !== blog.slug)
@@ -116,7 +148,10 @@ export function BlogReader({ blog }: { blog: Blog }) {
         {allowed === null ? null : allowed === false ? (
           <Paywall />
         ) : (
-          <div className="rounded border border-line bg-sand px-7 py-10 text-center">
+          <div
+            ref={finishRef}
+            className="rounded border border-line bg-sand px-7 py-10 text-center"
+          >
             <p className="font-serif text-xl italic text-brown">
               Thank you for reading slowly.
             </p>
@@ -147,6 +182,13 @@ export function BlogReader({ blog }: { blog: Blog }) {
             ))}
           </div>
         </section>
+      )}
+
+      {celebrating && (
+        <ReadingCelebration
+          streak={streak}
+          onDone={() => setCelebrating(false)}
+        />
       )}
     </article>
   );
