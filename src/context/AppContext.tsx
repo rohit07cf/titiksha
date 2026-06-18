@@ -84,7 +84,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     if (hydrated) writeJSON(STORAGE_KEY, state);
   }, [state, hydrated]);
 
-  const isSubscribed = state.user?.plan === "monthly" || state.user?.plan === "premium";
+  const isSubscribed = state.user?.plan === "monthly";
   const freeReadsUsed = state.readSlugs.length;
   const freeReadsLeft = Math.max(0, FREE_READ_LIMIT - freeReadsUsed);
 

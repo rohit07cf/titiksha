@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/Button";
 import { cx } from "@/lib/cx";
 import type { PlanId } from "@/lib/types";
 
-// The three plans, as warm cards. Choosing one is a soft, reassuring moment —
+// The two plans, as warm cards. Choosing one is a soft, reassuring moment —
 // not a checkout funnel.
 export function PlanCards() {
   const router = useRouter();
@@ -29,7 +29,7 @@ export function PlanCards() {
   }
 
   return (
-    <div className="grid gap-6 lg:grid-cols-3">
+    <div className="mx-auto grid max-w-3xl items-stretch gap-6 sm:grid-cols-2">
       {plans.map((plan) => {
         const isCurrent = user?.plan === plan.id;
         const chosen = justChose === plan.id;

@@ -26,23 +26,11 @@ export const plans: Plan[] = [
       "All six recovery paths",
       "Save blogs to return to",
       "Reading progress & streaks",
+      "A monthly curated reading list",
+      "Audio essays — read to you (coming soon)",
     ],
     cta: "Become a Member",
     featured: true,
-  },
-  {
-    id: "premium",
-    name: "Premium Member",
-    price: "₹599",
-    cadence: "per month",
-    tagline: "A little more care, delivered each month.",
-    features: [
-      "Everything in Monthly",
-      "A monthly curated reading list",
-      "Audio essays — read to you (coming soon)",
-      "A small physical gift each month (coming soon)",
-    ],
-    cta: "Become a Premium Member",
   },
 ];
 

@@ -15,7 +15,7 @@ export type MoodSlug =
   | "hopeful"
   | "starting-again";
 
-export type PlanId = "free" | "monthly" | "premium";
+export type PlanId = "free" | "monthly";
 
 export type Accent = "amber" | "forest" | "clay" | "brown";
 
