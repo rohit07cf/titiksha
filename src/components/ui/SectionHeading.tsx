@@ -24,8 +24,8 @@ export function SectionHeading({
       )}
     >
       {eyebrow && (
-        <span className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-[0.28em] text-amber-deep">
-          <span className="h-px w-6 bg-amber/60" />
+        <span className="inline-flex items-center gap-2.5 font-mono text-[0.72rem] uppercase tracking-[0.22em] text-amber">
+          <span className="h-px w-6 bg-amber/50" />
           {eyebrow}
         </span>
       )}

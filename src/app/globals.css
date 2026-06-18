@@ -1,43 +1,58 @@
 @import "tailwindcss";
 
 /*
-  Titiksha — a warm reading sanctuary.
-  The whole atmosphere lives here: cream paper, amber candlelight, muted ink,
-  forest calm, and slow, breathing motion. Nothing harsh, nothing cold.
+  Titiksha — "Quiet Press".
+  An editorial, letterpress-inspired reading sanctuary: pressed paper, ink-dark
+  text, a single oxblood seal accent, crisp hairlines and small radii. The token
+  NAMES are unchanged so every existing class reskins in place; only the values
+  and a few base/utility rules move.
 */
 
 @theme {
-  /* — Warm palette — */
-  --color-cream: #faf4e8;        /* page background — soft lamplit paper */
-  --color-cream-deep: #f4ead7;   /* lower gradient pool */
-  --color-sand: #efe3cf;         /* section bands */
-  --color-paper: #fffdf7;        /* cards — the page of a letter */
-  --color-paper-warm: #fbf3e3;   /* secondary cards */
+  /* — Pressed-paper palette — */
+  --color-cream: #ECE5D6;        /* page bg — pressed paper */
+  --color-cream-deep: #E5DCC9;   /* lower band */
+  --color-sand: #E7DFCF;         /* section bands */
+  --color-paper: #F6F1E6;        /* cards — the page of a letter */
+  --color-paper-warm: #FBF7EE;   /* raised surfaces */
 
-  --color-amber: #c98a3c;        /* highlights, primary CTA — candlelight */
-  --color-amber-deep: #a96f2b;   /* hover / pressed */
-  --color-amber-soft: #ecc987;   /* glows, soft fills */
+  --color-amber: #9A3327;        /* oxblood SEAL — primary accent */
+  --color-amber-deep: #7E281E;   /* hover / pressed */
+  --color-amber-soft: #D8C3A6;   /* hairline tint */
 
-  --color-brown: #463a2e;        /* body ink */
-  --color-brown-soft: #6f6051;   /* secondary text */
-  --color-brown-faint: #9a8a78;  /* hints, captions, borders */
+  --color-brown: #221E17;        /* ink — body text */
+  --color-brown-soft: #645C4D;   /* secondary text */
+  --color-brown-faint: #9A8E78;  /* captions, hints */
 
-  --color-forest: #4d6a53;       /* accents, links, growth */
-  --color-forest-deep: #3a5340;  /* hover accents */
-  --color-forest-soft: #d7e1d4;  /* soft green fills */
+  --color-forest: #586549;       /* sage */
+  --color-forest-deep: #45503A;  /* hover sage */
+  --color-forest-soft: #DDE2D2;  /* soft sage fill */
 
-  --color-clay: #b9624a;         /* rare warm-rust accent for moods */
+  --color-clay: #A8782B;         /* gold */
+
+  /* aliases for new components */
+  --color-seal: #9A3327;
+  --color-gold: #A8782B;
+  --color-sage: #586549;
+  --color-line: #DAD0BC;         /* hairline rules */
 
   /* — Type — */
-  --font-serif: var(--font-fraunces), Georgia, "Times New Roman", serif;
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-spectral), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-spectral), Georgia, "Times New Roman", serif;
+  --font-mono: var(--font-spline-mono), ui-monospace, Menlo, monospace;
 
-  /* — Soft, layered shadows (never hard) — */
-  --shadow-soft: 0 8px 30px -12px rgba(70, 58, 46, 0.18);
-  --shadow-lift: 0 18px 50px -18px rgba(70, 58, 46, 0.28);
-  --shadow-glow: 0 0 60px -10px rgba(236, 201, 135, 0.45);
+  /* — Crisp letterpress radii — */
+  --radius-lg: 6px;
+  --radius-xl: 6px;
+  --radius-2xl: 6px;
+  --radius-3xl: 8px;
 
-  /* — Slow, breathing motion — */
+  /* — Printerly shadows (flat, never glowing) — */
+  --shadow-soft: 0 0 0 1px rgba(34, 30, 23, 0.06);
+  --shadow-lift: 0 20px 44px -26px rgba(34, 30, 23, 0.55);
+  --shadow-glow: 0 0 0 1px rgba(34, 30, 23, 0.06);
+
+  /* — Restrained motion — */
   --animate-breathe: breathe 9s ease-in-out infinite;
   --animate-float: float 11s ease-in-out infinite;
   --animate-fade-up: fade-up 1s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -78,15 +93,10 @@
   }
 
   body {
+    /* flat pressed paper — no candlelight wash */
     background-color: var(--color-cream);
-    /* a gentle warm wash, like late-afternoon light across a desk */
-    background-image:
-      radial-gradient(1200px 600px at 78% -8%, rgba(236, 201, 135, 0.30), transparent 60%),
-      radial-gradient(900px 700px at 8% 8%, rgba(215, 225, 212, 0.35), transparent 55%),
-      linear-gradient(180deg, var(--color-cream) 0%, var(--color-cream-deep) 100%);
-    background-attachment: fixed;
     color: var(--color-brown);
-    font-family: var(--font-sans);
+    font-family: var(--font-serif);
     font-feature-settings: "kern", "liga", "calt";
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
@@ -99,53 +109,62 @@
     font-weight: 500;
     letter-spacing: -0.012em;
     line-height: 1.12;
-    font-optical-sizing: auto; /* let Fraunces breathe at large sizes */
+    font-optical-sizing: auto;
   }
 
-  /* gentle, consistent ease on every colour shift across the site */
   a {
     transition: color 0.4s ease;
   }
 
   ::selection {
-    background: var(--color-amber-soft);
+    background: rgba(154, 51, 39, 0.16);
     color: var(--color-brown);
   }
 
-  /* a soft, unobtrusive focus ring — visible but never jarring */
+  /* a crisp 2px seal focus ring */
   :focus-visible {
-    outline: 2px solid var(--color-forest);
+    outline: 2px solid var(--color-seal);
     outline-offset: 3px;
-    border-radius: 6px;
+    border-radius: 4px;
   }
 
-  /* gentle, candle-thin scrollbar */
+  /* hairline scrollbar */
   ::-webkit-scrollbar { width: 11px; }
   ::-webkit-scrollbar-track { background: transparent; }
   ::-webkit-scrollbar-thumb {
-    background: var(--color-amber-soft);
+    background: var(--color-line);
     border: 3px solid var(--color-cream);
     border-radius: 999px;
   }
 }
 
 @layer utilities {
-  /* Reusable warm reading column */
+  /* The reading column — generous measure, drop cap on the opening paragraph */
   .prose-letter p {
-    margin-bottom: 1.6em;
+    margin-bottom: 1.5em;
     color: var(--color-brown);
-    font-size: 1.15rem;
-    line-height: 1.95;
-    /* honour the line breaks in letter-format pieces (salutations, sign-offs) */
+    font-size: 1.18rem;
+    line-height: 1.9;
+    /* honour line breaks in letter-format pieces (salutations, sign-offs) */
     white-space: pre-line;
   }
   .prose-letter p:first-of-type::first-letter {
     font-family: var(--font-serif);
-    font-size: 3.4rem;
-    line-height: 0.8;
+    font-size: 3.8rem;
+    line-height: 0.78;
     float: left;
-    padding: 0.08em 0.12em 0 0;
-    color: var(--color-amber-deep);
+    padding: 0.06em 0.1em 0 0;
+    color: var(--color-seal);
+    font-weight: 500;
+  }
+
+  /* Printer's-mark label */
+  .mark {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-brown-soft);
   }
 
   .text-balance { text-wrap: balance; }

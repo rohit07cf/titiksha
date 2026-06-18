@@ -46,8 +46,8 @@ export function Dashboard() {
   if (!user) {
     return (
       <div className="mx-auto flex max-w-md flex-col items-center px-5 py-28 text-center sm:py-36">
-        <span className="grid h-16 w-16 place-items-center rounded-full bg-amber/15 text-3xl animate-breathe">
-          🪑
+        <span className="grid h-14 w-14 place-items-center rounded-full bg-amber font-serif text-xl font-medium text-paper-warm">
+          T
         </span>
         <h1 className="mt-7 text-balance text-3xl sm:text-4xl">
           Your nook is waiting.
@@ -72,7 +72,7 @@ export function Dashboard() {
     <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
       {/* Greeting */}
       <div className="flex flex-col gap-3">
-        <span className="text-xs font-medium uppercase tracking-[0.28em] text-amber-deep">
+        <span className="font-mono text-[0.72rem] uppercase tracking-[0.22em] text-amber">
           Your nook
         </span>
         <h1 className="text-balance text-4xl leading-tight sm:text-5xl">
@@ -85,11 +85,10 @@ export function Dashboard() {
         </p>
       </div>
 
-      {/* Stat cards */}
-      <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        <StatCard
-          glyph="📖"
-          label="Blogs read"
+      {/* Stat ledger — encouragement, framed as a printed record */}
+      <div className="mt-12 grid gap-px overflow-hidden rounded border border-line bg-line sm:grid-cols-3">
+        <LedgerCell
+          label="Pieces read"
           value={String(readSlugs.length)}
           note={
             isSubscribed
@@ -97,19 +96,17 @@ export function Dashboard() {
               : `${freeReadsLeft} free ${freeReadsLeft === 1 ? "read" : "reads"} left`
           }
         />
-        <StatCard
-          glyph="🕯️"
+        <LedgerCell
           label="Reading streak"
           value={`${streak} ${streak === 1 ? "day" : "days"}`}
           note={
             streak > 0
-              ? "You kept the lamp lit. No pressure to keep it."
+              ? "You kept it going. No pressure to keep it."
               : "Whenever you're ready. There's no rush here."
           }
         />
-        <StatCard
-          glyph={currentPath?.glyph ?? "🧭"}
-          label="Current recovery path"
+        <LedgerCell
+          label="Current path"
           value={currentPath?.name ?? "Not chosen yet"}
           note={
             currentPath
@@ -121,7 +118,7 @@ export function Dashboard() {
 
       {/* Membership nudge — only if not yet a member, and warm */}
       {!isSubscribed && (
-        <div className="mt-6 flex flex-col items-start justify-between gap-4 rounded-3xl border border-amber-soft/40 bg-amber-soft/15 px-7 py-6 sm:flex-row sm:items-center">
+        <div className="mt-6 flex flex-col items-start justify-between gap-4 rounded border border-line bg-paper-warm px-7 py-6 sm:flex-row sm:items-center">
           <p className="text-pretty text-brown">
             <span className="font-serif text-lg">A gentle note:</span>{" "}
             you have {freeReadsLeft} free{" "}
@@ -138,7 +135,7 @@ export function Dashboard() {
       <div className="mt-16 grid gap-12 lg:grid-cols-[1fr_1.1fr]">
         {/* Suggested next */}
         <section>
-          <h2 className="text-2xl text-brown">Suggested next read</h2>
+          <h2 className="font-serif text-2xl text-brown">Suggested next read</h2>
           <p className="mt-1.5 text-brown-soft">
             Chosen quietly, to meet you where you are.
           </p>
@@ -156,7 +153,7 @@ export function Dashboard() {
 
         {/* Saved */}
         <section>
-          <h2 className="text-2xl text-brown">Saved to return to</h2>
+          <h2 className="font-serif text-2xl text-brown">Saved to return to</h2>
           <p className="mt-1.5 text-brown-soft">
             The pieces you weren&apos;t quite finished with.
           </p>
@@ -166,7 +163,7 @@ export function Dashboard() {
             ) : (
               <EmptyNote className="sm:col-span-2">
                 Nothing saved yet. When a piece stays with you, tap{" "}
-                <span className="text-amber-deep">✧ Save to return</span> while
+                <span className="text-amber">Save to return</span> while
                 reading — it&apos;ll wait for you here.
               </EmptyNote>
             )}
@@ -176,15 +173,14 @@ export function Dashboard() {
 
       {/* Explore paths footer */}
       <section className="mt-20">
-        <h2 className="text-2xl text-brown">Wander a different path</h2>
-        <div className="mt-6 flex flex-wrap gap-3">
+        <h2 className="font-serif text-2xl text-brown">Wander a different path</h2>
+        <div className="mt-6 flex flex-wrap gap-2">
           {categories.map((c) => (
             <Link
               key={c.slug}
               href={`/blog?path=${c.slug}`}
-              className="flex items-center gap-2 rounded-full border border-amber-soft/50 bg-paper px-4 py-2 text-sm text-brown-soft transition-all duration-500 hover:-translate-y-0.5 hover:border-amber/50 hover:text-brown"
+              className="rounded border border-line bg-paper px-4 py-2 font-mono text-[0.68rem] uppercase tracking-[0.12em] text-brown-soft transition-colors duration-300 hover:border-amber hover:text-amber"
             >
-              <span aria-hidden>{c.glyph}</span>
               {c.name}
             </Link>
           ))}
@@ -194,30 +190,20 @@ export function Dashboard() {
   );
 }
 
-function StatCard({
-  glyph,
+function LedgerCell({
   label,
   value,
   note,
 }: {
-  glyph: string;
   label: string;
   value: string;
   note: string;
 }) {
   return (
-    <div className="group relative overflow-hidden rounded-3xl border border-amber-soft/40 bg-paper p-7 shadow-soft transition-all duration-700 hover:-translate-y-1 hover:shadow-lift">
-      <span
-        aria-hidden
-        className="pointer-events-none absolute -right-2 -top-2 text-6xl opacity-[0.08] transition-transform duration-1000 group-hover:scale-110"
-      >
-        {glyph}
-      </span>
-      <p className="text-sm font-medium uppercase tracking-[0.2em] text-brown-faint">
-        {label}
-      </p>
+    <div className="bg-paper p-7">
+      <p className="mark">{label}</p>
       <p className="mt-3 font-serif text-3xl text-brown">{value}</p>
-      <p className="mt-2 text-sm text-brown-soft">{note}</p>
+      <p className="mt-2 text-sm leading-relaxed text-brown-soft">{note}</p>
     </div>
   );
 }
@@ -232,7 +218,7 @@ function EmptyNote({
   return (
     <div
       className={cx(
-        "rounded-3xl border border-dashed border-amber-soft/60 bg-paper-warm/50 px-7 py-9 text-pretty leading-relaxed text-brown-soft",
+        "rounded border border-dashed border-line bg-paper-warm px-7 py-9 text-pretty leading-relaxed text-brown-soft",
         className,
       )}
     >

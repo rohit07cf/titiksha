@@ -28,15 +28,15 @@ export function BlogLibrary() {
     [filter],
   );
 
-  const chips: { value: Filter; label: string; glyph?: string }[] = [
+  const chips: { value: Filter; label: string }[] = [
     { value: "all", label: "Everything" },
-    ...categories.map((c) => ({ value: c.slug as Filter, label: c.name, glyph: c.glyph })),
+    ...categories.map((c) => ({ value: c.slug as Filter, label: c.name })),
   ];
 
   return (
     <div>
-      {/* Filter rail */}
-      <div className="flex flex-wrap justify-center gap-2.5">
+      {/* Filter rail — squared mono chips */}
+      <div className="flex flex-wrap justify-center gap-2">
         {chips.map((chip) => {
           const on = filter === chip.value;
           return (
@@ -44,22 +44,26 @@ export function BlogLibrary() {
               key={chip.value}
               onClick={() => setFilter(chip.value)}
               className={cx(
-                "flex items-center gap-2 rounded-full border px-4 py-2 text-sm transition-all duration-500 ease-out",
+                "rounded border px-4 py-2 font-mono text-[0.68rem] uppercase tracking-[0.12em] transition-colors duration-300 ease-out",
                 on
-                  ? "border-amber bg-amber text-cream shadow-soft"
-                  : "border-amber-soft/50 bg-paper text-brown-soft hover:-translate-y-0.5 hover:border-amber/50 hover:text-brown",
+                  ? "border-brown bg-brown text-cream"
+                  : "border-line bg-paper text-brown-soft hover:border-amber hover:text-amber",
               )}
               aria-pressed={on}
             >
-              {chip.glyph && <span aria-hidden>{chip.glyph}</span>}
               {chip.label}
             </button>
           );
         })}
       </div>
 
+      {/* Count line */}
+      <p className="mt-7 text-center font-mono text-[0.68rem] uppercase tracking-[0.14em] text-brown-faint">
+        {filtered.length} {filtered.length === 1 ? "reading" : "readings"}
+      </p>
+
       {/* Grid */}
-      <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {filtered.map((blog, i) => (
           <Reveal key={blog.slug} delay={(i % 3) * 0.08} as="div">
             <BlogCard blog={blog} className="h-full" />

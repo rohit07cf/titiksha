@@ -23,6 +23,14 @@ export function Reveal({
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+
+    // Fail-safe: never leave content stuck invisible. If IntersectionObserver
+    // is unavailable, reveal at once.
+    if (typeof IntersectionObserver === "undefined") {
+      setShown(true);
+      return;
+    }
+
     const io = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -33,7 +41,15 @@ export function Reveal({
       { threshold: 0.12, rootMargin: "0px 0px -8% 0px" },
     );
     io.observe(el);
-    return () => io.disconnect();
+
+    // Safety net: if the observer hasn't fired shortly after mount (e.g. an
+    // element already in view that the initial callback missed), reveal anyway.
+    const fallback = setTimeout(() => setShown(true), 700);
+
+    return () => {
+      io.disconnect();
+      clearTimeout(fallback);
+    };
   }, []);
 
   return (

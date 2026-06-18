@@ -1,23 +1,25 @@
 import type { Metadata } from "next";
-import { Fraunces, Inter } from "next/font/google";
+import { Spectral, Spline_Sans_Mono } from "next/font/google";
 import "./globals.css";
 import { AppProvider } from "@/context/AppContext";
 import { GrainOverlay } from "@/components/ui/GrainOverlay";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 
-// Fraunces — a soft, literary serif for headings (the handwritten-letter feel)
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
+// Spectral — a quiet, letterpress serif for the whole page
+const spectral = Spectral({
+  variable: "--font-spectral",
   subsets: ["latin"],
+  weight: ["300", "400", "500", "600"],
+  style: ["normal", "italic"],
   display: "swap",
-  axes: ["SOFT", "WONK", "opsz"],
 });
 
-// Inter — calm, highly readable body text
-const inter = Inter({
-  variable: "--font-inter",
+// Spline Sans Mono — small "printer's-mark" labels
+const splineMono = Spline_Sans_Mono({
+  variable: "--font-spline-mono",
   subsets: ["latin"],
+  weight: ["400", "500"],
   display: "swap",
 });
 
@@ -33,7 +35,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${fraunces.variable} ${inter.variable} h-full antialiased`}
+      className={`${spectral.variable} ${splineMono.variable} h-full antialiased`}
     >
       <body className="relative flex min-h-full flex-col">
         {/* Subtle paper grain over the whole sanctuary */}

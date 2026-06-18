@@ -6,19 +6,19 @@ type Variant = "primary" | "soft" | "ghost" | "forest";
 type Size = "sm" | "md" | "lg";
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-full font-medium transition-all duration-500 ease-out focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60 active:scale-[0.98]";
+  "inline-flex items-center justify-center gap-2 rounded font-serif font-medium transition-colors duration-300 ease-out focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60";
 
 const variants: Record<Variant, string> = {
-  // candlelit amber — the primary invitation
+  // the oxblood seal — the primary invitation
   primary:
-    "bg-amber text-cream shadow-soft hover:bg-amber-deep hover:shadow-lift hover:-translate-y-0.5",
-  // warm paper button with a soft border
-  soft: "bg-paper text-brown border border-amber-soft/70 shadow-soft hover:border-amber hover:-translate-y-0.5",
+    "bg-amber text-paper-warm border border-amber hover:bg-amber-deep hover:border-amber-deep",
+  // pressed-paper button with a hairline border
+  soft: "bg-paper text-brown border border-line hover:border-amber hover:text-amber",
   // quiet text button
-  ghost: "text-brown-soft hover:text-brown hover:bg-paper-warm/70",
-  // forest accent for secondary growth actions
+  ghost: "text-brown-soft hover:text-brown hover:bg-paper-warm",
+  // sage accent for secondary growth actions
   forest:
-    "bg-forest text-cream shadow-soft hover:bg-forest-deep hover:shadow-lift hover:-translate-y-0.5",
+    "bg-forest text-paper-warm border border-forest hover:bg-forest-deep hover:border-forest-deep",
 };
 
 const sizes: Record<Size, string> = {

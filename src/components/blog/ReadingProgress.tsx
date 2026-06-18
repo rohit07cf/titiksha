@@ -19,9 +19,9 @@ export function ReadingProgress() {
   }, []);
 
   return (
-    <div className="fixed inset-x-0 top-0 z-50 h-[3px] bg-transparent">
+    <div className="fixed inset-x-0 top-0 z-50 h-[2px] bg-transparent">
       <div
-        className="h-full bg-gradient-to-r from-amber-soft via-amber to-amber-deep transition-[width] duration-200 ease-out"
+        className="h-full bg-amber transition-[width] duration-200 ease-out"
         style={{ width: `${pct}%` }}
       />
     </div>

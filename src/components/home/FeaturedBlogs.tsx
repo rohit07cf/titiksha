@@ -7,12 +7,13 @@ import { ButtonLink } from "@/components/ui/Button";
 // A small, hand-picked shelf to begin with.
 export function FeaturedBlogs() {
   return (
-    <section className="relative bg-sand/40 py-24">
+    <section className="relative border-y border-line bg-sand py-24">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <SectionHeading
           eyebrow="From the shelf"
           title="A few to start with"
           intro="Hand-picked, unhurried reads. Open one and let the rest of the day wait."
+          align="left"
         />
 
         <div className="mt-14 grid gap-6 sm:grid-cols-2">

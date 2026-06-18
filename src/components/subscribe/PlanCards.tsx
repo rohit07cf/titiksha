@@ -37,14 +37,14 @@ export function PlanCards() {
           <div
             key={plan.id}
             className={cx(
-              "relative flex flex-col rounded-[2rem] border p-8 transition-all duration-700",
+              "relative flex flex-col rounded border p-8 transition-colors duration-300",
               plan.featured
-                ? "border-amber/50 bg-paper shadow-lift lg:-translate-y-3"
-                : "border-amber-soft/40 bg-paper/80 shadow-soft",
+                ? "border-amber bg-paper-warm shadow-lift lg:-translate-y-3"
+                : "border-line bg-paper shadow-soft",
             )}
           >
             {plan.featured && (
-              <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-amber px-4 py-1 text-xs font-medium tracking-wide text-cream shadow-soft">
+              <span className="absolute -top-3 left-8 bg-amber px-3 py-1 font-mono text-[0.62rem] uppercase tracking-[0.14em] text-paper-warm">
                 Most chosen
               </span>
             )}
@@ -52,16 +52,16 @@ export function PlanCards() {
             <h3 className="font-serif text-2xl text-brown">{plan.name}</h3>
             <p className="mt-1.5 text-sm text-brown-soft">{plan.tagline}</p>
 
-            <div className="mt-6 flex items-end gap-1.5">
-              <span className="font-serif text-4xl text-amber-deep">{plan.price}</span>
-              <span className="mb-1.5 text-sm text-brown-faint">{plan.cadence}</span>
+            <div className="mt-6 flex items-end gap-2">
+              <span className="font-serif text-4xl text-amber">{plan.price}</span>
+              <span className="mb-1.5 font-mono text-[0.66rem] uppercase tracking-[0.12em] text-brown-faint">{plan.cadence}</span>
             </div>
 
             <ul className="mt-7 flex-1 space-y-3">
               {plan.features.map((f) => (
                 <li key={f} className="flex items-start gap-3 text-[0.95rem] text-brown">
-                  <span aria-hidden className="mt-1 text-forest">
-                    ❧
+                  <span aria-hidden className="mt-1 text-brown-faint">
+                    —
                   </span>
                   <span className="text-pretty">{f}</span>
                 </li>

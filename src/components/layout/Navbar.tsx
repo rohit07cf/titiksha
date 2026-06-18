@@ -34,17 +34,17 @@ export function Navbar() {
   return (
     <header
       className={cx(
-        "sticky top-0 z-40 transition-all duration-700",
+        "sticky top-0 z-40 transition-all duration-500",
         scrolled
-          ? "border-b border-amber-soft/30 bg-cream/85 backdrop-blur-md"
+          ? "border-b border-line bg-cream/85 backdrop-blur-md"
           : "border-b border-transparent bg-transparent",
       )}
     >
       <nav className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4 sm:px-8">
-        {/* Wordmark */}
+        {/* Wordmark — a small oxblood seal + the name */}
         <Link href="/" className="group flex items-center gap-2.5">
-          <span className="grid h-9 w-9 place-items-center rounded-full bg-amber/15 text-lg transition-transform duration-700 group-hover:rotate-6">
-            🕯️
+          <span className="grid h-8 w-8 place-items-center rounded-full bg-amber font-serif text-sm font-medium text-paper-warm">
+            T
           </span>
           <span className="font-serif text-xl tracking-tight text-brown">
             Titiksha
@@ -52,30 +52,34 @@ export function Navbar() {
         </Link>
 
         {/* Desktop links */}
-        <div className="hidden items-center gap-1 md:flex">
-          {links.map((l) => (
-            <Link
-              key={l.href}
-              href={l.href}
-              className={cx(
-                "rounded-full px-4 py-2 text-sm transition-colors duration-300",
-                pathname.startsWith(l.href)
-                  ? "text-brown"
-                  : "text-brown-soft hover:text-brown",
-              )}
-            >
-              {l.label}
-            </Link>
-          ))}
+        <div className="hidden items-center gap-6 md:flex">
+          {links.map((l) => {
+            const on = pathname.startsWith(l.href);
+            return (
+              <Link
+                key={l.href}
+                href={l.href}
+                className={cx(
+                  "relative font-mono text-[0.72rem] uppercase tracking-[0.12em] transition-colors duration-300",
+                  on ? "text-brown" : "text-brown-soft hover:text-brown",
+                )}
+              >
+                {l.label}
+                {on && (
+                  <span className="absolute -bottom-1.5 left-0 h-px w-full bg-amber" />
+                )}
+              </Link>
+            );
+          })}
         </div>
 
         {/* Right cluster */}
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="hidden items-center gap-4 md:flex">
           {hydrated && !isSubscribed && (
-            <span className="text-xs text-brown-faint">
+            <span className="font-mono text-[0.68rem] uppercase tracking-[0.12em] text-brown-faint">
               {freeLeft > 0
-                ? `${freeLeft} free ${freeLeft === 1 ? "read" : "reads"} to enjoy`
-                : "Your free reads are complete"}
+                ? `${freeLeft} free ${freeLeft === 1 ? "read" : "reads"} left`
+                : "Free reads complete"}
             </span>
           )}
           {hydrated && user ? (
@@ -111,7 +115,7 @@ export function Navbar() {
       {/* Mobile drawer */}
       <div
         className={cx(
-          "overflow-hidden border-amber-soft/30 bg-cream/95 backdrop-blur-md transition-all duration-500 md:hidden",
+          "overflow-hidden border-line bg-cream/95 backdrop-blur-md transition-all duration-500 md:hidden",
           open ? "max-h-96 border-b" : "max-h-0",
         )}
       >
@@ -120,12 +124,12 @@ export function Navbar() {
             <Link
               key={l.href}
               href={l.href}
-              className="rounded-2xl px-4 py-3 text-brown-soft transition-colors hover:bg-paper-warm hover:text-brown"
+              className="rounded px-4 py-3 font-mono text-[0.72rem] uppercase tracking-[0.12em] text-brown-soft transition-colors hover:bg-paper-warm hover:text-brown"
             >
               {l.label}
             </Link>
           ))}
-          <div className="mt-2 flex flex-col gap-2 border-t border-amber-soft/30 pt-4">
+          <div className="mt-2 flex flex-col gap-2 border-t border-line pt-4">
             {hydrated && user ? (
               <ButtonLink href="/dashboard" variant="soft">
                 Your nook

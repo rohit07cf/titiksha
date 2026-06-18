@@ -17,15 +17,19 @@ export type MoodSlug =
 
 export type PlanId = "free" | "monthly" | "premium";
 
+export type Accent = "amber" | "forest" | "clay" | "brown";
+
 export interface Category {
   slug: CategorySlug;
   name: string;
   /** A warm one-line blurb shown on the recovery-path cards. */
   blurb: string;
-  /** A small emoji glyph — soft, not clinical. */
-  glyph: string;
-  /** Accent color token name used for tints, e.g. "forest". */
-  accent: "amber" | "forest" | "clay" | "brown";
+  /** Printer's numeral for the letterpress index, "01"–"06". */
+  num: string;
+  /** A small emoji glyph — kept for data compatibility, no longer rendered. */
+  glyph?: string;
+  /** Accent color token name used for the small accent dot, e.g. "forest". */
+  accent: Accent;
 }
 
 export interface Blog {
@@ -50,7 +54,6 @@ export interface Mood {
   label: string;
   /** A tender sentence acknowledging the feeling. */
   whisper: string;
-  glyph: string;
   /** Where we gently point this mood. */
   suggests: CategorySlug;
 }

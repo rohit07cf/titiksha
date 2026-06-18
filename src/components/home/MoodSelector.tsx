@@ -25,9 +25,9 @@ export function MoodSelector() {
 
   return (
     <section id="mood" className="relative mx-auto max-w-5xl scroll-mt-24 px-5 py-20 sm:px-8">
-      <div className="rounded-[2.5rem] border border-amber-soft/40 bg-paper/70 p-8 shadow-soft backdrop-blur-sm sm:p-14">
+      <div className="rounded border border-line bg-paper-warm p-8 shadow-soft sm:p-14">
         <div className="text-center">
-          <span className="text-xs font-medium uppercase tracking-[0.28em] text-amber-deep">
+          <span className="font-mono text-[0.72rem] uppercase tracking-[0.22em] text-amber">
             Begin where you are
           </span>
           <h2 className="mt-3 text-balance text-3xl sm:text-4xl">
@@ -46,16 +46,13 @@ export function MoodSelector() {
                 key={m.slug}
                 onClick={() => choose(m.slug)}
                 className={cx(
-                  "group flex items-center gap-2.5 rounded-full border px-5 py-3 text-[0.95rem] transition-all duration-500 ease-out",
+                  "rounded border px-5 py-2.5 font-serif text-[0.95rem] transition-colors duration-300 ease-out",
                   isOn
-                    ? "border-amber bg-amber text-cream shadow-soft -translate-y-0.5"
-                    : "border-amber-soft/60 bg-paper text-brown hover:-translate-y-0.5 hover:border-amber/60 hover:shadow-soft",
+                    ? "border-amber bg-amber text-paper-warm"
+                    : "border-line bg-paper text-brown hover:border-amber hover:text-amber",
                 )}
                 aria-pressed={isOn}
               >
-                <span aria-hidden className="text-lg transition-transform duration-500 group-hover:scale-110">
-                  {m.glyph}
-                </span>
                 {m.label}
               </button>
             );
@@ -70,13 +67,13 @@ export function MoodSelector() {
           )}
         >
           {active && suggestion && (
-            <div className="rounded-3xl bg-cream/70 px-6 py-7">
+            <div className="rounded border border-line bg-cream px-6 py-7">
               <p className="font-serif text-xl italic leading-relaxed text-brown">
                 &ldquo;{active.whisper}&rdquo;
               </p>
               <p className="mt-4 text-sm text-brown-soft">
                 When you&apos;re ready, the{" "}
-                <span className="font-medium text-amber-deep">{suggestion.name}</span>{" "}
+                <span className="font-medium text-amber">{suggestion.name}</span>{" "}
                 path might be a kind place to start.
               </p>
               <ButtonLink

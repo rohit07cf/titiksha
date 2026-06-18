@@ -8,19 +8,12 @@ export function Paywall() {
       {/* a tender fade from the free text into the gate, like dimming a lamp */}
       <div className="pointer-events-none absolute -top-40 left-0 right-0 h-40 bg-gradient-to-b from-transparent to-cream" />
 
-      <div className="relative overflow-hidden rounded-[2.5rem] border border-amber-soft/50 bg-paper p-8 text-center shadow-soft sm:p-14">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-amber-soft/30 blur-3xl animate-breathe"
-        />
-
+      <div className="relative overflow-hidden rounded border border-line bg-paper-warm p-8 text-center shadow-soft sm:p-14">
         <div className="relative mx-auto max-w-lg">
-          <span aria-hidden className="text-5xl animate-breathe inline-block">
-            🕯️
-          </span>
+          <span className="mark">A gentle gate</span>
 
-          <h2 className="mt-6 text-balance text-3xl leading-snug sm:text-4xl">
-            You&apos;ve completed your 3 free reads.
+          <h2 className="mt-5 text-balance text-3xl leading-snug sm:text-4xl">
+            You&apos;ve completed your free reads.
           </h2>
 
           <p className="mt-5 text-pretty text-lg leading-relaxed text-brown-soft">
@@ -33,12 +26,12 @@ export function Paywall() {
             <ButtonLink href="/subscribe" variant="primary" size="lg">
               Become a Member
             </ButtonLink>
-            <ButtonLink href="/blog" variant="ghost" size="lg">
+            <ButtonLink href="/blog" variant="soft" size="lg">
               Back to the library
             </ButtonLink>
           </div>
 
-          <p className="mt-8 text-sm italic text-brown-faint">
+          <p className="mt-8 font-serif text-sm italic text-brown-faint">
             No pressure, and no rush. The words will still be here when you&apos;re ready.
           </p>
         </div>

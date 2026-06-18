@@ -47,18 +47,24 @@ export function BlogReader({ blog }: { blog: Blog }) {
       <ReadingProgress />
 
       {/* — Header — */}
-      <header className="mx-auto max-w-2xl px-5 pt-16 text-center sm:px-8 sm:pt-24">
+      <header className="mx-auto max-w-2xl px-5 pt-16 sm:px-8 sm:pt-24">
         <Link
-          href={`/blog?path=${category.slug}`}
-          className="inline-block transition-transform hover:-translate-y-0.5"
+          href="/blog"
+          className="font-mono text-[0.7rem] uppercase tracking-[0.14em] text-brown-soft transition-colors hover:text-amber"
         >
-          <Tag accent={category.accent}>
-            <span aria-hidden>{category.glyph}</span>
-            {category.name}
-          </Tag>
+          ← The library
         </Link>
 
-        <h1 className="mt-6 text-balance text-4xl leading-[1.1] sm:text-5xl">
+        <div className="mt-7">
+          <Link
+            href={`/blog?path=${category.slug}`}
+            className="inline-block transition-colors hover:text-amber"
+          >
+            <Tag accent={category.accent}>{category.name}</Tag>
+          </Link>
+        </div>
+
+        <h1 className="mt-5 text-balance text-4xl leading-[1.12] sm:text-5xl">
           {blog.title}
         </h1>
 
@@ -66,24 +72,21 @@ export function BlogReader({ blog }: { blog: Blog }) {
           {blog.excerpt}
         </p>
 
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-brown-faint">
-          <span>By {blog.author}</span>
+        <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[0.68rem] uppercase tracking-[0.12em] text-brown-faint">
+          <span>{blog.author}</span>
           <span aria-hidden>·</span>
-          <span className="flex items-center gap-1.5">
-            <span aria-hidden>☕</span> {blog.readingMins} min, unhurried
-          </span>
+          <span>{blog.readingMins} min, unhurried</span>
           {hydrated && (
             <>
               <span aria-hidden>·</span>
               <button
                 onClick={() => toggleSave(blog.slug)}
                 className={cx(
-                  "flex items-center gap-1.5 rounded-full px-2 py-0.5 transition-colors",
-                  saved ? "text-amber-deep" : "text-brown-faint hover:text-amber-deep",
+                  "transition-colors",
+                  saved ? "text-amber" : "text-brown-faint hover:text-amber",
                 )}
                 aria-pressed={saved}
               >
-                <span aria-hidden>{saved ? "✦" : "✧"}</span>
                 {saved ? "Saved" : "Save to return"}
               </button>
             </>
@@ -91,8 +94,8 @@ export function BlogReader({ blog }: { blog: Blog }) {
         </div>
       </header>
 
-      {/* a soft divider */}
-      <div className="mx-auto mt-12 h-px max-w-xs bg-gradient-to-r from-transparent via-amber-soft to-transparent" />
+      {/* a hairline divider */}
+      <div className="mx-auto mt-10 h-px max-w-2xl bg-line" />
 
       {/* — Body — */}
       <div className="prose-letter mx-auto max-w-[42rem] px-5 py-12 sm:px-8">
@@ -102,7 +105,7 @@ export function BlogReader({ blog }: { blog: Blog }) {
 
         {/* a lingering pull-quote, shown to full readers about midway */}
         {showFull && (
-          <blockquote className="my-12 border-l-2 border-amber pl-6 font-serif text-2xl italic leading-relaxed text-amber-deep">
+          <blockquote className="my-12 border-l-2 border-amber pl-6 font-serif text-2xl italic leading-relaxed text-amber">
             {blog.pullQuote}
           </blockquote>
         )}
@@ -113,13 +116,13 @@ export function BlogReader({ blog }: { blog: Blog }) {
         {allowed === null ? null : allowed === false ? (
           <Paywall />
         ) : (
-          <div className="rounded-3xl border border-amber-soft/40 bg-sand/30 px-7 py-10 text-center">
+          <div className="rounded border border-line bg-sand px-7 py-10 text-center">
             <p className="font-serif text-xl italic text-brown">
               Thank you for reading slowly.
             </p>
             {hydrated && freeReadsLeft > 0 && (
-              <p className="mt-2 text-sm text-brown-soft">
-                {freeReadsLeft} free {freeReadsLeft === 1 ? "read" : "reads"} still waiting for you.
+              <p className="mt-3 font-mono text-[0.68rem] uppercase tracking-[0.12em] text-brown-soft">
+                {freeReadsLeft} free {freeReadsLeft === 1 ? "read" : "reads"} still waiting for you
               </p>
             )}
           </div>
@@ -129,10 +132,13 @@ export function BlogReader({ blog }: { blog: Blog }) {
       {/* — Stay a little longer — */}
       {moreInPath.length > 0 && (
         <section className="mx-auto max-w-5xl px-5 py-20 sm:px-8">
-          <h2 className="text-center text-2xl text-brown">
+          <span className="font-mono text-[0.72rem] uppercase tracking-[0.22em] text-amber">
+            More along this path
+          </span>
+          <h2 className="mt-3 font-serif text-2xl text-brown">
             If this stayed with you
           </h2>
-          <p className="mt-2 text-center text-brown-soft">
+          <p className="mt-1.5 text-brown-soft">
             A couple more along the {category.name} path.
           </p>
           <div className="mt-10 grid gap-6 sm:grid-cols-2">
