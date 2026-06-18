@@ -22,7 +22,13 @@ import {
   today,
   daysBetween,
 } from "@/lib/storage";
-import type { CategorySlug, MoodSlug, PlanId, User } from "@/lib/types";
+import type {
+  AuthProvider,
+  CategorySlug,
+  MoodSlug,
+  PlanId,
+  User,
+} from "@/lib/types";
 
 export const FREE_READ_LIMIT = 3;
 
@@ -34,6 +40,8 @@ interface PersistedState {
   path: CategorySlug | null;
   streak: number;
   lastReadDate: string | null;
+  /** Per-article reflective reaction, keyed by slug. */
+  reactions: Record<string, string>;
 }
 
 const initialState: PersistedState = {
@@ -44,6 +52,7 @@ const initialState: PersistedState = {
   path: null,
   streak: 0,
   lastReadDate: null,
+  reactions: {},
 };
 
 interface AppContextValue extends PersistedState {
@@ -61,10 +70,20 @@ interface AppContextValue extends PersistedState {
   toggleSave: (slug: string) => void;
   setMood: (mood: MoodSlug | null) => void;
   setPath: (path: CategorySlug | null) => void;
-  login: (name: string, email: string) => void;
-  signup: (name: string, email: string) => void;
+  login: (name: string, email: string, provider?: AuthProvider) => void;
+  signup: (name: string, email: string, provider?: AuthProvider) => void;
+  /** A one-tap mock Google sign-in for the prototype. */
+  googleLogin: () => void;
   logout: () => void;
   subscribe: (plan: PlanId) => void;
+  /** Set the membership to lapse at period end (keeps access until then). */
+  cancelMembership: () => void;
+  /** Undo a pending cancellation. */
+  resumeMembership: () => void;
+  /** The reader's private reaction to a piece, if any. */
+  getReaction: (slug: string) => string | null;
+  /** Toggle a reaction on a piece (choosing the same one clears it). */
+  setReaction: (slug: string, key: string) => void;
 }
 
 const AppContext = createContext<AppContextValue | null>(null);
@@ -84,7 +103,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
     if (hydrated) writeJSON(STORAGE_KEY, state);
   }, [state, hydrated]);
 
-  const isSubscribed = state.user?.plan === "monthly";
+  // A cancelled member still reads freely until the period lapses, so access
+  // tracks "has a paid plan", not the active/cancelled flag.
+  const isSubscribed = !!state.user && state.user.plan !== "free";
   const freeReadsUsed = state.readSlugs.length;
   const freeReadsLeft = Math.max(0, FREE_READ_LIMIT - freeReadsUsed);
 
@@ -152,17 +173,51 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   // TODO(auth): Replace mock login/signup with real authentication
   // (e.g. NextAuth / Clerk / a custom API). For now we simply remember a name.
-  const login = useCallback((name: string, email: string) => {
-    setState((p) => ({
-      ...p,
-      user: { name, email, plan: p.user?.plan ?? "free" },
-    }));
-  }, []);
+  const login = useCallback(
+    (name: string, email: string, provider: AuthProvider = "email") => {
+      setState((p) => ({
+        ...p,
+        user: {
+          ...p.user,
+          name,
+          email,
+          provider,
+          plan: p.user?.plan ?? "free",
+        },
+      }));
+    },
+    [],
+  );
 
-  const signup = useCallback((name: string, email: string) => {
+  const signup = useCallback(
+    (name: string, email: string, provider: AuthProvider = "email") => {
+      setState((p) => ({
+        ...p,
+        user: {
+          ...p.user,
+          name,
+          email,
+          provider,
+          plan: p.user?.plan ?? "free",
+        },
+      }));
+    },
+    [],
+  );
+
+  // TODO(auth): Swap for a real OAuth flow. The prototype just fills a plausible
+  // Google identity so the signed-in experience can be explored.
+  const googleLogin = useCallback(() => {
     setState((p) => ({
       ...p,
-      user: { name, email, plan: p.user?.plan ?? "free" },
+      user: {
+        name: p.user?.name ?? "Aanya",
+        email: p.user?.email ?? "aanya@gmail.com",
+        provider: "google",
+        plan: p.user?.plan ?? "free",
+        membershipStatus: p.user?.membershipStatus,
+        memberSince: p.user?.memberSince,
+      },
     }));
   }, []);
 
@@ -173,13 +228,46 @@ export function AppProvider({ children }: { children: ReactNode }) {
   // TODO(payments): Wire this to Stripe/Razorpay checkout + webhook so the plan
   // is set by a verified payment, not a button click. This mock flips it locally.
   const subscribe = useCallback((plan: PlanId) => {
-    setState((p) => ({
-      ...p,
-      user: p.user
-        ? { ...p.user, plan }
-        : // allow a graceful "subscribe then we'll get your details" demo flow
-          { name: "Friend", email: "", plan },
-    }));
+    setState((p) => {
+      const base: User = p.user ?? { name: "Friend", email: "", plan: "free" };
+      return {
+        ...p,
+        user: {
+          ...base,
+          plan,
+          membershipStatus: "active",
+          memberSince: base.memberSince ?? Date.now(),
+        },
+      };
+    });
+  }, []);
+
+  const cancelMembership = useCallback(() => {
+    setState((p) =>
+      p.user ? { ...p, user: { ...p.user, membershipStatus: "cancelled" } } : p,
+    );
+  }, []);
+
+  const resumeMembership = useCallback(() => {
+    setState((p) =>
+      p.user && p.user.plan !== "free"
+        ? { ...p, user: { ...p.user, membershipStatus: "active" } }
+        : p,
+    );
+  }, []);
+
+  const getReaction = useCallback(
+    (slug: string) => state.reactions[slug] ?? null,
+    [state.reactions],
+  );
+
+  const setReaction = useCallback((slug: string, key: string) => {
+    setState((p) => {
+      const reactions = { ...p.reactions };
+      if (reactions[slug] === key) delete reactions[slug];
+      else reactions[slug] = key;
+      return { ...p, reactions };
+    });
   }, []);
 
   const value = useMemo<AppContextValue>(
@@ -198,8 +286,13 @@ export function AppProvider({ children }: { children: ReactNode }) {
       setPath,
       login,
       signup,
+      googleLogin,
       logout,
       subscribe,
+      cancelMembership,
+      resumeMembership,
+      getReaction,
+      setReaction,
     }),
     [
       state,
@@ -216,8 +309,13 @@ export function AppProvider({ children }: { children: ReactNode }) {
       setPath,
       login,
       signup,
+      googleLogin,
       logout,
       subscribe,
+      cancelMembership,
+      resumeMembership,
+      getReaction,
+      setReaction,
     ],
   );
 

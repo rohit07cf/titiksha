@@ -79,7 +79,7 @@ export function Dashboard() {
           {greeting()}, {user?.name?.split(" ")[0] ?? "friend"}.
         </h1>
         <p className="max-w-xl text-pretty text-lg leading-relaxed text-brown-soft">
-          A quiet record of where you&apos;ve been. No streak to protect, no
+          A quiet record of where you&apos;ve been. No counter to keep up, no
           numbers to chase — just a soft trail of the reading that&apos;s carrying
           you forward.
         </p>
@@ -97,11 +97,11 @@ export function Dashboard() {
           }
         />
         <LedgerCell
-          label="Reading streak"
-          value={`${streak} ${streak === 1 ? "day" : "days"}`}
+          label="Times you returned"
+          value={`${streak}`}
           note={
             streak > 0
-              ? "You kept it going. No pressure to keep it."
+              ? "Each return counts — no streak to keep."
               : "Whenever you're ready. There's no rush here."
           }
         />

@@ -49,6 +49,12 @@ export interface Blog {
   pullQuote: string;
 }
 
+/** One leg of a mood's guided recovery path — a framing paired with a real read. */
+export interface MoodStep {
+  /** An outcome-framing for this leg, e.g. "Understand what's happening". */
+  title: string;
+}
+
 export interface Mood {
   slug: MoodSlug;
   label: string;
@@ -56,6 +62,10 @@ export interface Mood {
   whisper: string;
   /** Where we gently point this mood. */
   suggests: CategorySlug;
+  /** An emotionally precise, kind explanation of why this feeling works as it does. */
+  science: string;
+  /** A small arc — three framings, zipped onto the first reads of the suggested path. */
+  steps: MoodStep[];
 }
 
 export interface Plan {
@@ -70,8 +80,42 @@ export interface Plan {
   featured?: boolean;
 }
 
+export type AuthProvider = "email" | "google";
+export type MembershipStatus = "active" | "cancelled";
+
 export interface User {
   name: string;
   email: string;
   plan: PlanId;
+  /** How they signed in — shapes the profile label. */
+  provider?: AuthProvider;
+  /** Whether a paid membership is active or set to lapse at period end. */
+  membershipStatus?: MembershipStatus;
+  /** epoch ms when the paid membership began — used for billing-period math. */
+  memberSince?: number;
+}
+
+/** A way a finished read can leave you feeling — a quiet, private check-in. */
+export interface ReactionOption {
+  key: string;
+  label: string;
+  accent: Accent;
+}
+
+/** A category for the "send a note" feedback form. */
+export interface FeedbackType {
+  key: string;
+  label: string;
+}
+
+/** A line on the payments/receipts ledger. */
+export interface Payment {
+  id: string;
+  amount: string;
+  currency: string;
+  date: string;
+  plan: string;
+  status: "Paid" | "Failed" | "Refunded";
+  /** A receipt link, when one exists. */
+  invoice?: string;
 }

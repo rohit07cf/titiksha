@@ -3,8 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import type { Blog } from "@/lib/types";
-import { categoryBySlug } from "@/data/categories";
+import { categoryBySlug, accentDot } from "@/data/categories";
 import { blogsByCategory } from "@/data/blogs";
+import { reactionOptions } from "@/data/account";
 import { useApp } from "@/context/AppContext";
 import { Tag } from "@/components/ui/Tag";
 import { ReadingProgress } from "@/components/blog/ReadingProgress";
@@ -18,11 +19,21 @@ const FREE_PARAGRAPHS = 2;
 
 export function BlogReader({ blog }: { blog: Blog }) {
   const category = categoryBySlug[blog.category];
-  const { canRead, markRead, toggleSave, isSaved, hydrated, freeReadsLeft, streak } =
-    useApp();
+  const {
+    canRead,
+    markRead,
+    toggleSave,
+    isSaved,
+    hydrated,
+    freeReadsLeft,
+    streak,
+    getReaction,
+    setReaction,
+  } = useApp();
 
   const [allowed, setAllowed] = useState<boolean | null>(null);
   const saved = hydrated && isSaved(blog.slug);
+  const reaction = hydrated ? getReaction(blog.slug) : null;
 
   const finishRef = useRef<HTMLDivElement | null>(null);
   const [celebrating, setCelebrating] = useState(false);
@@ -148,19 +159,64 @@ export function BlogReader({ blog }: { blog: Blog }) {
         {allowed === null ? null : allowed === false ? (
           <Paywall />
         ) : (
-          <div
-            ref={finishRef}
-            className="rounded border border-line bg-sand px-7 py-10 text-center"
-          >
-            <p className="font-serif text-xl italic text-brown">
-              Thank you for reading slowly.
-            </p>
-            {hydrated && freeReadsLeft > 0 && (
-              <p className="mt-3 font-mono text-[0.68rem] uppercase tracking-[0.12em] text-brown-soft">
-                {freeReadsLeft} free {freeReadsLeft === 1 ? "read" : "reads"} still waiting for you
+          <>
+            <div
+              ref={finishRef}
+              className="rounded border border-line bg-sand px-7 py-10 text-center"
+            >
+              <p className="font-serif text-xl italic text-brown">
+                Thank you for reading slowly.
               </p>
-            )}
-          </div>
+              {hydrated && freeReadsLeft > 0 && (
+                <p className="mt-3 font-mono text-[0.68rem] uppercase tracking-[0.12em] text-brown-soft">
+                  {freeReadsLeft} free {freeReadsLeft === 1 ? "read" : "reads"} still waiting for you
+                </p>
+              )}
+            </div>
+
+            {/* A quiet, private check-in — how did this leave you feeling? */}
+            <div className="mt-5 rounded border border-line bg-paper-warm px-7 py-9 text-center">
+              <span className="mark text-amber">A quiet check-in</span>
+              <p className="mt-3 font-serif text-2xl text-brown">
+                How did this leave you feeling?
+              </p>
+              <p className="mt-2 text-sm text-brown-soft">
+                No counts, no scores — just for you, and to help us choose what to
+                write next.
+              </p>
+              <div className="mt-6 flex flex-wrap justify-center gap-2.5">
+                {reactionOptions.map((r) => {
+                  const on = reaction === r.key;
+                  return (
+                    <button
+                      key={r.key}
+                      onClick={() => setReaction(blog.slug, r.key)}
+                      aria-pressed={on}
+                      className={cx(
+                        "inline-flex items-center gap-2 rounded border px-4 py-2 font-serif text-[0.95rem] transition-colors duration-300",
+                        on
+                          ? "border-amber bg-amber text-paper-warm"
+                          : "border-line bg-paper text-brown hover:border-amber",
+                      )}
+                    >
+                      <span
+                        className={cx(
+                          "h-[7px] w-[7px] rounded-full",
+                          on ? "bg-paper-warm/70" : accentDot[r.accent],
+                        )}
+                      />
+                      {r.label}
+                    </button>
+                  );
+                })}
+              </div>
+              {reaction && (
+                <p className="mt-5 font-serif text-sm italic text-brown-soft">
+                  Noted — thank you for telling us.
+                </p>
+              )}
+            </div>
+          </>
         )}
       </div>
 

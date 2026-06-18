@@ -54,7 +54,9 @@ export function Navbar() {
         {/* Desktop links */}
         <div className="hidden items-center gap-6 md:flex">
           {links.map((l) => {
-            const on = pathname.startsWith(l.href);
+            const on =
+              pathname.startsWith(l.href) ||
+              (l.href === "/dashboard" && pathname.startsWith("/account"));
             return (
               <Link
                 key={l.href}
@@ -83,14 +85,14 @@ export function Navbar() {
             </span>
           )}
           {hydrated && user ? (
-            <ButtonLink href="/dashboard" variant="soft" size="sm">
+            <ButtonLink href="/account" variant="soft" size="sm">
               {user.name.split(" ")[0]}
             </ButtonLink>
           ) : (
             <>
               <Link
                 href="/login"
-                className="text-sm text-brown-soft transition-colors hover:text-brown"
+                className="font-mono text-[0.72rem] uppercase tracking-[0.12em] text-brown-soft transition-colors duration-300 hover:text-brown"
               >
                 Sign in
               </Link>

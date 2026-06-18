@@ -189,7 +189,7 @@ export function ReadingCelebration({
           You read every word, unhurried. That counts for something.
         </p>
         <p className="font-mono text-[0.7rem] uppercase tracking-[0.18em] text-amber">
-          Reading streak · {streak} {streak === 1 ? "day" : "days"}
+          Times you returned · {streak}
         </p>
         <p className="font-mono text-[0.62rem] uppercase tracking-[0.1em] text-brown-faint">
           Tap anywhere to continue

@@ -1,8 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { moods } from "@/data/moods";
 import { categoryBySlug } from "@/data/categories";
+import { blogsByCategory } from "@/data/blogs";
 import { useApp } from "@/context/AppContext";
 import { cx } from "@/lib/cx";
 import { ButtonLink } from "@/components/ui/Button";
@@ -15,6 +17,8 @@ export function MoodSelector() {
 
   const active = selected ? moods.find((m) => m.slug === selected) ?? null : null;
   const suggestion = active ? categoryBySlug[active.suggests] : null;
+  // Zip each step's framing onto a real read from the suggested path.
+  const pathReads = active ? blogsByCategory(active.suggests).slice(0, 3) : [];
 
   function choose(slug: MoodSlug) {
     setSelected(slug);
@@ -59,31 +63,67 @@ export function MoodSelector() {
           })}
         </div>
 
-        {/* The tender acknowledgement + a gentle door */}
+        {/* The tender acknowledgement, then a small guided path to walk */}
         <div
           className={cx(
-            "mx-auto mt-10 max-w-xl overflow-hidden text-center transition-all duration-700",
-            active ? "max-h-60 opacity-100" : "max-h-0 opacity-0",
+            "mx-auto mt-10 max-w-2xl overflow-hidden transition-all duration-700",
+            active ? "max-h-[52rem] opacity-100" : "max-h-0 opacity-0",
           )}
         >
           {active && suggestion && (
-            <div className="rounded border border-line bg-cream px-6 py-7">
-              <p className="font-serif text-xl italic leading-relaxed text-brown">
+            <div className="rounded border border-line bg-cream px-6 py-8 sm:px-9">
+              <p className="text-center font-serif text-xl italic leading-relaxed text-brown">
                 &ldquo;{active.whisper}&rdquo;
               </p>
-              <p className="mt-4 text-sm text-brown-soft">
-                When you&apos;re ready, the{" "}
-                <span className="font-medium text-amber">{suggestion.name}</span>{" "}
-                path might be a kind place to start.
+              <p className="mx-auto mt-4 max-w-md text-center text-sm leading-relaxed text-brown-soft">
+                {active.science}
               </p>
-              <ButtonLink
-                href={`/blog?path=${suggestion.slug}`}
-                variant="soft"
-                size="sm"
-                className="mt-5"
-              >
-                Walk the {suggestion.name} path →
-              </ButtonLink>
+
+              {/* A three-step path, each leg a real read along the way */}
+              <div className="mt-8 overflow-hidden rounded border border-line bg-line">
+                <div className="grid gap-px">
+                  {active.steps.map((step, i) => {
+                    const blog = pathReads[i];
+                    if (!blog) return null;
+                    return (
+                      <Link
+                        key={step.title}
+                        href={`/blog/${blog.slug}`}
+                        className="group flex items-center gap-5 bg-paper px-5 py-5 text-left transition-colors duration-300 hover:bg-paper-warm"
+                      >
+                        <span className="font-mono text-sm text-amber">
+                          {String(i + 1).padStart(2, "0")}
+                        </span>
+                        <span className="flex-1">
+                          <span className="mark block">{step.title}</span>
+                          <span className="mt-1.5 block font-serif text-lg leading-snug text-brown transition-colors duration-300 group-hover:text-amber">
+                            {blog.title}
+                          </span>
+                        </span>
+                        <span className="flex shrink-0 items-center gap-2 font-mono text-[0.72rem] uppercase tracking-[0.12em] text-brown-faint">
+                          {blog.readingMins}m
+                          <span
+                            aria-hidden
+                            className="transition-colors duration-300 group-hover:text-amber"
+                          >
+                            →
+                          </span>
+                        </span>
+                      </Link>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="mt-7 text-center">
+                <ButtonLink
+                  href={`/blog?path=${suggestion.slug}`}
+                  variant="soft"
+                  size="sm"
+                >
+                  See the whole {suggestion.name} path →
+                </ButtonLink>
+              </div>
             </div>
           )}
         </div>
