@@ -32,6 +32,10 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
+
+# synthesized chapter audio (text-to-speech cache)
+/.tts-cache
 
 # vercel
 .vercel

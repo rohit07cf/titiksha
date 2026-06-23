@@ -9,6 +9,7 @@ import { reactionOptions } from "@/data/account";
 import { useApp } from "@/context/AppContext";
 import { Tag } from "@/components/ui/Tag";
 import { ReadingProgress } from "@/components/blog/ReadingProgress";
+import { ListenToChapter } from "@/components/blog/ListenToChapter";
 import { Paywall } from "@/components/blog/Paywall";
 import { BlogCard } from "@/components/blog/BlogCard";
 import { ReadingCelebration } from "@/components/blog/ReadingCelebration";
@@ -139,6 +140,16 @@ export function BlogReader({ blog }: { blog: Blog }) {
 
       {/* a hairline divider */}
       <div className="mx-auto mt-10 h-px max-w-2xl bg-line" />
+
+      {/* — Listen: the chapter, read aloud in a warm voice — */}
+      {allowed !== null && (
+        <div className="mt-8">
+          <ListenToChapter
+            slug={blog.slug}
+            scope={showFull ? "full" : "free"}
+          />
+        </div>
+      )}
 
       {/* — Body — */}
       <div className="prose-letter mx-auto max-w-[42rem] px-5 py-12 sm:px-8">

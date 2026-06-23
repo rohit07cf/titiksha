@@ -50,6 +50,11 @@ export function Footer() {
             </h3>
             <ul className="mt-4 space-y-2.5">
               <li>
+                <Link href="/about" className="text-sm text-brown-soft transition-colors hover:text-amber">
+                  About
+                </Link>
+              </li>
+              <li>
                 <Link href="/blog" className="text-sm text-brown-soft transition-colors hover:text-amber">
                   The Library
                 </Link>

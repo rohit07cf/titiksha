@@ -11,6 +11,7 @@ const links = [
   { href: "/blog", label: "Library" },
   { href: "/subscribe", label: "Membership" },
   { href: "/dashboard", label: "Your nook" },
+  { href: "/about", label: "About" },
 ];
 
 export function Navbar() {
