@@ -48,6 +48,17 @@ export interface Blog {
   paragraphs: string[];
   /** A single line that lingers — pulled out as a soft epigraph. */
   pullQuote: string;
+  /** If this piece belongs to a series, its name and place within it. */
+  series?: BlogSeries;
+}
+
+/** A multi-part series a blog can belong to, e.g. "The Upanishads for Modern Life". */
+export interface BlogSeries {
+  name: string;
+  /** This piece's position in the series (1-based). */
+  part: number;
+  /** Total planned parts in the series. */
+  total: number;
 }
 
 /** One leg of a mood's guided recovery path — a framing paired with a real read. */

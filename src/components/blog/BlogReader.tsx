@@ -108,7 +108,16 @@ export function BlogReader({ blog }: { blog: Blog }) {
           </Link>
         </div>
 
-        <h1 className="mt-5 text-balance text-4xl leading-[1.12] sm:text-5xl">
+        {blog.series && (
+          <p className="mt-5 font-mono text-[0.68rem] uppercase tracking-[0.16em] text-amber">
+            {blog.series.name}
+            <span className="text-brown-faint">
+              {"  ·  "}Part {blog.series.part} of {blog.series.total}
+            </span>
+          </p>
+        )}
+
+        <h1 className="mt-4 text-balance text-4xl leading-[1.12] sm:text-5xl">
           {blog.title}
         </h1>
 
