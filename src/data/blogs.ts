@@ -333,10 +333,12 @@ export const blogs: Blog[] = [
       "So the next time it arrives — and it will, probably today, probably about something that matters to you — try meeting it differently. Not as a judge delivering the final truth about your limits, but as a companion, an anxious and well-meaning one, formed long ago to keep you safe and still doing the only job it knows. You do not have to silence it. You do not even have to believe it. You only have to thank it for its concern, and go on anyway. The doubt is not proof that you are about to fail. Most of the time, it is only proof that you are about to do something you care about — and that, far from a reason to wait, is very often the surest sign that you should begin.",
     ],
   },
+
+  // ───────────────────────── Ancient Wisdom ─────────────────────────
   {
     slug: "neti-neti-you-are-not-every-thought-you-think",
     title: "Neti Neti: You Are Not Every Thought You Think",
-    category: "neuroscience",
+    category: "ancient-wisdom",
     moods: ["lost", "rejected", "burned-out", "hopeful"],
     author: "Dr. Anil Verma",
     readingMins: 7,

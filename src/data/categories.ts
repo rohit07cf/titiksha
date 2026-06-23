@@ -45,6 +45,13 @@ export const categories: Category[] = [
     num: "06",
     accent: "forest",
   },
+  {
+    slug: "ancient-wisdom",
+    name: "Ancient Wisdom",
+    blurb: "Old teachings for the modern, overwhelmed mind.",
+    num: "07",
+    accent: "brown",
+  },
 ];
 
 export const categoryBySlug = Object.fromEntries(

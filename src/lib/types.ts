@@ -6,7 +6,8 @@ export type CategorySlug =
   | "underdog-stories"
   | "motivation"
   | "inspiration"
-  | "reading";
+  | "reading"
+  | "ancient-wisdom";
 
 export type MoodSlug =
   | "burned-out"
@@ -24,7 +25,7 @@ export interface Category {
   name: string;
   /** A warm one-line blurb shown on the recovery-path cards. */
   blurb: string;
-  /** Printer's numeral for the letterpress index, "01"–"06". */
+  /** Printer's numeral for the letterpress index, "01"–"07". */
   num: string;
   /** A small emoji glyph — kept for data compatibility, no longer rendered. */
   glyph?: string;
