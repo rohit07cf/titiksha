@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Spectral, Spline_Sans_Mono } from "next/font/google";
 import "./globals.css";
+import { Analytics } from "@vercel/analytics/next";
 import { AppProvider } from "@/context/AppContext";
 import { GrainOverlay } from "@/components/ui/GrainOverlay";
 import { Navbar } from "@/components/layout/Navbar";
@@ -45,6 +46,8 @@ export default function RootLayout({
           <main className="flex-1">{children}</main>
           <Footer />
         </AppProvider>
+        {/* Vercel Web Analytics — privacy-friendly page-view counting */}
+        <Analytics />
       </body>
     </html>
   );
