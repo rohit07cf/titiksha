@@ -4,28 +4,43 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { plans } from "@/data/plans";
 import { useApp } from "@/context/AppContext";
+import { startCheckout } from "@/lib/payments/checkout";
 import { Button } from "@/components/ui/Button";
 import { cx } from "@/lib/cx";
 import type { PlanId } from "@/lib/types";
 
-// The two plans, as warm cards. Choosing one is a soft, reassuring moment —
-// not a checkout funnel.
+// The two plans, as warm cards. Choosing the paid one opens Razorpay Checkout;
+// membership is granted only after the payment is verified server-side.
 export function PlanCards() {
   const router = useRouter();
   const { subscribe, user } = useApp();
   const [justChose, setJustChose] = useState<PlanId | null>(null);
+  const [loading, setLoading] = useState<PlanId | null>(null);
+  const [error, setError] = useState<string | null>(null);
 
-  function choose(id: PlanId) {
+  async function choose(id: PlanId) {
     if (id === "free") {
       router.push("/blog");
       return;
     }
-    // TODO(payments): Send the reader to Stripe/Razorpay checkout here and only
-    // flip the plan after a verified payment webhook. For the prototype we
-    // simply mark them as a member locally.
-    subscribe(id);
-    setJustChose(id);
-    setTimeout(() => router.push("/dashboard"), 1400);
+    setError(null);
+    setLoading(id);
+    await startCheckout({
+      plan: id,
+      prefill: user ? { name: user.name, email: user.email } : undefined,
+      onSuccess: () => {
+        // Verified payment — grant membership and settle the reader in.
+        subscribe(id);
+        setJustChose(id);
+        setLoading(null);
+        setTimeout(() => router.push("/dashboard"), 1400);
+      },
+      onError: (msg) => {
+        setError(msg);
+        setLoading(null);
+      },
+      onDismiss: () => setLoading(null),
+    });
   }
 
   return (
@@ -73,14 +88,29 @@ export function PlanCards() {
               size="lg"
               className="mt-8 w-full"
               onClick={() => choose(plan.id)}
-              disabled={isCurrent || chosen}
+              disabled={isCurrent || chosen || loading === plan.id}
             >
               {isCurrent
                 ? "Your current plan"
                 : chosen
                   ? "Welcome in — settling you in…"
-                  : plan.cta}
+                  : loading === plan.id
+                    ? "Opening secure checkout…"
+                    : plan.cta}
             </Button>
+
+            {plan.id === "monthly" && (
+              <>
+                {error && loading === null && !chosen && (
+                  <p className="mt-3 text-center font-serif text-sm italic text-amber-deep">
+                    {error}
+                  </p>
+                )}
+                <p className="mt-3 text-center font-mono text-[0.6rem] uppercase tracking-[0.12em] text-brown-faint">
+                  Secure payment via Razorpay
+                </p>
+              </>
+            )}
           </div>
         );
       })}
