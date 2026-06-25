@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { BlogLibrary } from "@/components/blog/BlogLibrary";
+import { ReflectionBar } from "@/components/blog/ReflectionBar";
 
 export const metadata: Metadata = {
   title: "The Library — Titiksha",
@@ -23,6 +24,11 @@ export default function BlogIndexPage() {
           No urgency here. Browse by recovery path, or simply scroll until
           something quietly asks to be read.
         </p>
+      </div>
+
+      {/* The Reflection Bar — emotion-first search, above the path filters */}
+      <div className="mt-12">
+        <ReflectionBar />
       </div>
 
       <div className="mt-14">
