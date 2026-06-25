@@ -11,12 +11,10 @@ import { Tag } from "@/components/ui/Tag";
 import { ReadingProgress } from "@/components/blog/ReadingProgress";
 import { ListenToChapter } from "@/components/blog/ListenToChapter";
 import { Paywall } from "@/components/blog/Paywall";
+import { paragraphSentences } from "@/lib/tts/sentences";
 import { BlogCard } from "@/components/blog/BlogCard";
 import { ReadingCelebration } from "@/components/blog/ReadingCelebration";
 import { cx } from "@/lib/cx";
-
-// How many opening paragraphs everyone may read before the gentle gate.
-const FREE_PARAGRAPHS = 2;
 
 export function BlogReader({ blog }: { blog: Blog }) {
   const category = categoryBySlug[blog.category];
@@ -82,9 +80,10 @@ export function BlogReader({ blog }: { blog: Blog }) {
   // Start with only the free opening, then gently expand once access is known.
   // This never flashes gated content to a paywalled visitor — the rest fades in.
   const showFull = allowed === true;
-  const visibleParagraphs = showFull
-    ? blog.paragraphs
-    : blog.paragraphs.slice(0, FREE_PARAGRAPHS);
+  // Each visible paragraph, pre-split into sentences carrying GLOBAL sentence
+  // ids — the same numbering the audio's timing map uses, so Listen Mode can
+  // highlight the exact sentence being spoken.
+  const sentenceParas = paragraphSentences(blog, showFull ? "full" : "free");
 
   return (
     <article className="relative">
@@ -162,8 +161,18 @@ export function BlogReader({ blog }: { blog: Blog }) {
 
       {/* — Body — */}
       <div className="prose-letter mx-auto max-w-[42rem] px-5 py-12 sm:px-8">
-        {visibleParagraphs.map((p, i) => (
-          <p key={i}>{p}</p>
+        {sentenceParas.map((sentences, i) => (
+          <p key={i}>
+            {sentences.map((s) => (
+              <span
+                key={s.id}
+                className="tts-sentence"
+                data-sentence-id={s.id}
+              >
+                {s.text}
+              </span>
+            ))}
+          </p>
         ))}
 
         {/* a lingering pull-quote, shown to full readers about midway */}

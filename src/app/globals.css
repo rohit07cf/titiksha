@@ -191,6 +191,23 @@
     font-weight: 500;
   }
 
+  /* Listen Mode — the sentence currently being read aloud. A soft oxblood
+     wash that wraps cleanly across line breaks; transitions gently in and out. */
+  .tts-sentence {
+    transition: background-color 0.45s ease, color 0.45s ease;
+    border-radius: 2px;
+    /* leave room beneath the sticky navbar when scrolled into view */
+    scroll-margin-top: 6rem;
+    scroll-margin-bottom: 2rem;
+  }
+  .tts-sentence.is-reading-active {
+    background-color: rgba(154, 51, 39, 0.1); /* oxblood, a faint warm wash */
+    box-shadow: 0 0 0 0.12em rgba(154, 51, 39, 0.1); /* a hair of padding */
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    color: var(--color-brown);
+  }
+
   /* Printer's-mark label */
   .mark {
     font-family: var(--font-mono);

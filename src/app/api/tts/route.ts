@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { blogBySlug } from "@/data/blogs";
-import { getCachedChapter, streamChapter, TtsError } from "@/lib/tts";
+import { getCachedChapter, synthesizeChapterTimed, TtsError } from "@/lib/tts";
 import type { ListenScope, VoiceGender } from "@/lib/tts";
 
 // Neural synthesis needs Node (fs cache, crypto) and runs per-request.
@@ -13,11 +13,10 @@ function bad(message: string, status = 400) {
 
 /**
  * GET /api/tts?slug=...&voice=female|male&scope=free|full
- * Returns the chapter read aloud as audio/mpeg.
- *  - Cached chapters are served instantly, with HTTP range support so the
- *    listener can seek.
- *  - New chapters stream as they synthesize, so playback starts in seconds
- *    rather than after the whole (often 8–11 minute) reading is generated.
+ * Returns the chapter read aloud as audio/mpeg, with HTTP range support so the
+ * listener can seek. Cached chapters are served instantly; an uncached chapter
+ * is synthesized once (audio + per-sentence timings together) and cached, so a
+ * later request to /api/tts/timings is already warm.
  */
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
@@ -47,42 +46,10 @@ export async function GET(request: Request) {
     return serveBuffer(cached, request.headers.get("range"));
   }
 
-  // ── Cache miss: stream as it synthesizes ──
+  // ── Cache miss: synthesize audio + timings, cache both, serve the audio ──
   try {
-    const gen = streamChapter(blog, voice, scope);
-
-    // Pull the first chunk now so auth/quota errors surface as clean JSON
-    // *before* we commit to an audio response.
-    const first = await gen.next();
-
-    const stream = new ReadableStream<Uint8Array>({
-      start(controller) {
-        if (!first.done && first.value) controller.enqueue(first.value);
-        else controller.close();
-      },
-      async pull(controller) {
-        try {
-          const { value, done } = await gen.next();
-          if (done) controller.close();
-          else if (value) controller.enqueue(value);
-        } catch (err) {
-          controller.error(err);
-        }
-      },
-      cancel() {
-        // Listener stopped early — let the generator clean up.
-        void gen.return?.();
-      },
-    });
-
-    return new NextResponse(stream, {
-      status: 200,
-      headers: {
-        "Content-Type": "audio/mpeg",
-        "Cache-Control": "no-store",
-        "X-Accel-Buffering": "no",
-      },
-    });
+    const { audio } = await synthesizeChapterTimed(blog, voice, scope);
+    return serveBuffer(audio, request.headers.get("range"));
   } catch (err) {
     if (err instanceof TtsError) {
       return NextResponse.json({ error: err.userMessage }, {

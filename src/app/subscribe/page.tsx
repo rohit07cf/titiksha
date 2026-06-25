@@ -4,7 +4,7 @@ import { PlanCards } from "@/components/subscribe/PlanCards";
 export const metadata: Metadata = {
   title: "Membership — Titiksha",
   description:
-    "Continue your recovery journey. Open the whole library with a gentle monthly membership.",
+    "Continue your recovery journey. Open the whole library — monthly, annual, or a one-time lifetime membership.",
 };
 
 export default function SubscribePage() {
@@ -15,7 +15,7 @@ export default function SubscribePage() {
         <div className="absolute bottom-0 right-[8%] h-72 w-72 rounded-full bg-forest-soft/40 blur-3xl animate-float" />
       </div>
 
-      <div className="relative mx-auto max-w-5xl px-5 py-20 sm:px-8 sm:py-28">
+      <div className="relative mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
         <div className="mx-auto max-w-2xl text-center">
           <span className="text-xs font-medium uppercase tracking-[0.28em] text-amber-deep">
             Membership

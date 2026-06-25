@@ -1,6 +1,8 @@
 import { createHash } from "node:crypto";
+import { Buffer } from "node:buffer";
 import type {
   SynthesisResult,
+  TimedSynthesis,
   TtsProvider,
   VoiceGender,
 } from "./types";
@@ -84,6 +86,95 @@ export function chunkText(text: string, max = MAX_CHARS_PER_REQUEST): string[] {
   }
   flush();
   return chunks.length ? chunks : [text.trim()];
+}
+
+/**
+ * Like chunkText, but each chunk is an EXACT substring of `text` paired with
+ * its start offset — so timestamp mapping can translate chunk-local character
+ * positions back to global script positions. Splits only at paragraph and
+ * sentence boundaries, never mid-sentence.
+ */
+export function chunkWithOffsets(
+  text: string,
+  max = MAX_CHARS_PER_REQUEST,
+): { text: string; start: number }[] {
+  // Paragraph segments that tile the text (each separator stays with the block
+  // before it, so the segments cover every character contiguously).
+  const segs: { start: number; end: number }[] = [];
+  const paraRe = /\n{2,}/g;
+  let last = 0;
+  let pm: RegExpExecArray | null;
+  while ((pm = paraRe.exec(text)) !== null) {
+    segs.push({ start: last, end: paraRe.lastIndex });
+    last = paraRe.lastIndex;
+  }
+  if (last < text.length) segs.push({ start: last, end: text.length });
+
+  const chunks: { text: string; start: number }[] = [];
+  let cs = -1;
+  let ce = -1;
+  const flush = () => {
+    if (cs >= 0) chunks.push({ text: text.slice(cs, ce), start: cs });
+    cs = -1;
+  };
+
+  for (const s of segs) {
+    if (s.end - s.start > max) {
+      // A single paragraph longer than the limit — split it on sentence ends.
+      flush();
+      const block = text.slice(s.start, s.end);
+      // Sentence segments as ranges relative to `block`.
+      const subs: { start: number; end: number }[] = [];
+      const sentRe = /[.!?]+["'”’)\]]*\s+/g;
+      let rel = 0;
+      while (sentRe.exec(block) !== null) {
+        subs.push({ start: rel, end: sentRe.lastIndex });
+        rel = sentRe.lastIndex;
+      }
+      if (rel < block.length) subs.push({ start: rel, end: block.length });
+      // Greedily group those segments into sub-chunks under the limit.
+      let gs = -1;
+      let ge = -1;
+      const flushSub = () => {
+        if (gs >= 0) {
+          chunks.push({ text: block.slice(gs, ge), start: s.start + gs });
+        }
+        gs = -1;
+      };
+      for (const sub of subs) {
+        if (gs < 0) {
+          gs = sub.start;
+          ge = sub.end;
+        } else if (sub.end - gs > max) {
+          flushSub();
+          gs = sub.start;
+          ge = sub.end;
+        } else {
+          ge = sub.end;
+        }
+      }
+      flushSub();
+      continue;
+    }
+    if (cs < 0) {
+      cs = s.start;
+      ce = s.end;
+    } else if (s.end - cs > max) {
+      flush();
+      cs = s.start;
+      ce = s.end;
+    } else {
+      ce = s.end;
+    }
+  }
+  flush();
+  return chunks.length ? chunks : [{ text, start: 0 }];
+}
+
+interface ElevenLabsAlignment {
+  characters: string[];
+  character_start_times_seconds: number[];
+  character_end_times_seconds: number[];
 }
 
 class ElevenLabsProvider implements TtsProvider {
@@ -192,54 +283,161 @@ class ElevenLabsProvider implements TtsProvider {
       );
     }
 
-    if (!res.ok) {
-      const detail = await res.text().catch(() => "");
-      // ElevenLabs nests a machine-readable code in the body; lean on it
-      // rather than the HTTP status, which it overloads (quota arrives as 401).
-      let code = "";
-      try {
-        code = JSON.parse(detail)?.detail?.code ?? "";
-      } catch {
-        /* fall back to status-based handling below */
-      }
+    if (!res.ok) await throwForBadResponse(res);
+    return res;
+  }
 
-      if (code === "quota_exceeded") {
-        throw new TtsError(
-          `ElevenLabs quota exceeded: ${detail}`,
-          502,
-          "This month's voice allowance is used up. The voice will return next cycle.",
-        );
-      }
-      if (code === "paid_plan_required") {
-        throw new TtsError(
-          `ElevenLabs paid plan required: ${detail}`,
-          502,
-          "This voice needs a paid ElevenLabs plan.",
-        );
-      }
-      if (res.status === 401) {
-        throw new TtsError(
-          `ElevenLabs auth failed: ${detail}`,
-          502,
-          "The reading voice isn't set up correctly yet.",
-        );
-      }
-      if (res.status === 429) {
-        throw new TtsError(
-          `ElevenLabs rate limited: ${detail}`,
-          502,
-          "The voice is resting — please try again in a little while.",
-        );
-      }
+  async synthesizeTimed(
+    text: string,
+    gender: VoiceGender,
+  ): Promise<TimedSynthesis> {
+    const { apiKey, model } = env();
+    if (!apiKey) {
       throw new TtsError(
-        `ElevenLabs error ${res.status}: ${detail}`,
+        "ELEVENLABS_API_KEY is not set",
+        503,
+        "The reading voice isn't set up yet.",
+      );
+    }
+
+    const voiceId = this.voiceId(gender);
+    const chunks = chunkWithOffsets(text);
+
+    const audioParts: Buffer[] = [];
+    const charStartMs = new Array<number>(text.length).fill(NaN);
+    const charEndMs = new Array<number>(text.length).fill(NaN);
+    let timeOffsetMs = 0;
+
+    for (let i = 0; i < chunks.length; i++) {
+      const { audio, alignment } = await this.timedRequest(
+        chunks[i].text,
+        voiceId,
+        apiKey,
+        model,
+        chunks[i - 1]?.text,
+        chunks[i + 1]?.text,
+      );
+      audioParts.push(audio);
+
+      const { character_start_times_seconds: starts, character_end_times_seconds: ends } =
+        alignment;
+      // The alignment characters should line up 1:1 with the chunk we sent;
+      // guard with a min() in case the provider normalizes anything.
+      const n = Math.min(alignment.characters.length, chunks[i].text.length);
+      for (let j = 0; j < n; j++) {
+        const g = chunks[i].start + j;
+        charStartMs[g] = timeOffsetMs + starts[j] * 1000;
+        charEndMs[g] = timeOffsetMs + ends[j] * 1000;
+      }
+      // Advance the clock by this chunk's audio length so the next chunk's
+      // timings are offset onto the concatenated timeline.
+      timeOffsetMs += (ends[ends.length - 1] ?? 0) * 1000;
+    }
+
+    return { audio: Buffer.concat(audioParts), charStartMs, charEndMs };
+  }
+
+  private async timedRequest(
+    text: string,
+    voiceId: string,
+    apiKey: string,
+    model: string,
+    previousText?: string,
+    nextText?: string,
+  ): Promise<{ audio: Buffer; alignment: ElevenLabsAlignment }> {
+    let res: Response;
+    try {
+      res = await fetch(
+        `${API_BASE}/${voiceId}/with-timestamps?output_format=mp3_44100_128`,
+        {
+          method: "POST",
+          headers: {
+            "xi-api-key": apiKey,
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            text,
+            model_id: model,
+            voice_settings: VOICE_SETTINGS,
+            ...(previousText ? { previous_text: previousText } : {}),
+            ...(nextText ? { next_text: nextText } : {}),
+          }),
+        },
+      );
+    } catch {
+      throw new TtsError(
+        "Network error reaching ElevenLabs",
+        502,
+        "We couldn't reach the voice service just now.",
+      );
+    }
+
+    if (!res.ok) await throwForBadResponse(res);
+
+    const body = (await res.json()) as {
+      audio_base64?: string;
+      alignment?: ElevenLabsAlignment;
+    };
+    if (!body.audio_base64 || !body.alignment) {
+      throw new TtsError(
+        "ElevenLabs returned no audio/alignment",
         502,
         "The voice stumbled. Please try again.",
       );
     }
-
-    return res;
+    return {
+      audio: Buffer.from(body.audio_base64, "base64"),
+      alignment: body.alignment,
+    };
   }
+}
+
+/** Translate a failed ElevenLabs response into a calm, reader-facing TtsError. */
+async function throwForBadResponse(res: Response): Promise<never> {
+  const detail = await res.text().catch(() => "");
+  // ElevenLabs nests a machine-readable code in the body; lean on it rather
+  // than the HTTP status, which it overloads (quota arrives as 401).
+  let code = "";
+  try {
+    code = JSON.parse(detail)?.detail?.code ?? "";
+  } catch {
+    /* fall back to status-based handling below */
+  }
+
+  if (code === "quota_exceeded") {
+    throw new TtsError(
+      `ElevenLabs quota exceeded: ${detail}`,
+      502,
+      "This month's voice allowance is used up. The voice will return next cycle.",
+    );
+  }
+  if (code === "paid_plan_required") {
+    throw new TtsError(
+      `ElevenLabs paid plan required: ${detail}`,
+      502,
+      "This voice needs a paid ElevenLabs plan.",
+    );
+  }
+  if (res.status === 401) {
+    throw new TtsError(
+      `ElevenLabs auth failed: ${detail}`,
+      502,
+      "The reading voice isn't set up correctly yet.",
+    );
+  }
+  if (res.status === 429) {
+    throw new TtsError(
+      `ElevenLabs rate limited: ${detail}`,
+      502,
+      "The voice is resting — please try again in a little while.",
+    );
+  }
+  throw new TtsError(
+    `ElevenLabs error ${res.status}: ${detail}`,
+    502,
+    "The voice stumbled. Please try again.",
+  );
 }
 
 export const elevenLabs = new ElevenLabsProvider();

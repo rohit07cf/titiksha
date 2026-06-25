@@ -15,6 +15,26 @@ export interface SynthesisResult {
   contentType: string;
 }
 
+/**
+ * Audio plus a character-level timing map: for each character of the input
+ * text, when it is spoken (in ms from the start of the full audio). NaN marks
+ * a character with no reported timing.
+ */
+export interface TimedSynthesis {
+  audio: Buffer;
+  /** Length === input text length. ms from audio start, or NaN. */
+  charStartMs: number[];
+  charEndMs: number[];
+}
+
+/** When a single tracked sentence is spoken, in ms from the audio start. */
+export interface SentenceTiming {
+  /** Matches the `data-sentence-id` on the rendered span. */
+  id: number;
+  startMs: number;
+  endMs: number;
+}
+
 export interface TtsProvider {
   /** A stable id (e.g. "elevenlabs") used in cache keys. */
   readonly id: string;
@@ -27,6 +47,11 @@ export interface TtsProvider {
   readonly signature: string;
   /** Turn text into spoken MP3 audio in the chosen voice (whole buffer). */
   synthesize(text: string, gender: VoiceGender): Promise<SynthesisResult>;
+  /**
+   * Turn text into spoken audio AND a per-character timing map, so callers can
+   * synchronize on-screen text with the playhead. Throws TtsError on failure.
+   */
+  synthesizeTimed(text: string, gender: VoiceGender): Promise<TimedSynthesis>;
   /**
    * Stream spoken MP3 audio as it is generated, so playback can begin within
    * seconds instead of waiting for the whole chapter. Yields MP3 byte chunks

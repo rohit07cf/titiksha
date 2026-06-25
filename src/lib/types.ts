@@ -16,7 +16,7 @@ export type MoodSlug =
   | "hopeful"
   | "starting-again";
 
-export type PlanId = "free" | "monthly";
+export type PlanId = "free" | "monthly" | "annual" | "lifetime";
 
 export type Accent = "amber" | "forest" | "clay" | "brown";
 
@@ -85,6 +85,14 @@ export interface Plan {
   name: string;
   price: string;
   cadence: string;
+  /** A struck-through "before" price, when the plan is discounted. */
+  originalPrice?: string;
+  /** A small discount flag, e.g. "44% off". */
+  discount?: string;
+  /** A corner ribbon, e.g. "Most chosen" / "Best value". */
+  badge?: string;
+  /** The access term, shown beside the name, e.g. "Forever access". */
+  access?: string;
   /** A warm framing line, not a sales pitch. */
   tagline: string;
   features: string[];

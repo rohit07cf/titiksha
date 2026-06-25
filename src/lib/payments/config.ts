@@ -5,4 +5,6 @@ import type { PlanId } from "@/lib/types";
 // change the price. Keep in step with the display prices in src/data/plans.ts.
 export const PLAN_AMOUNTS_PAISE: Partial<Record<PlanId, number>> = {
   monthly: 29900, // ₹299
+  annual: 199900, // ₹1,999
+  lifetime: 499900, // ₹4,999
 };

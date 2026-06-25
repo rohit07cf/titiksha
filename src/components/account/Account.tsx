@@ -44,6 +44,8 @@ function greeting(): string {
 
 interface MembershipInfo {
   paid: boolean;
+  /** A one-time Lifetime plan — no period, no countdown. */
+  forever?: boolean;
   cancelled?: boolean;
   periodStart?: number;
   periodEnd?: number;
@@ -53,15 +55,25 @@ interface MembershipInfo {
 
 function membershipInfo(user: User | null): MembershipInfo {
   if (!user || user.plan === "free") return { paid: false };
+  // Lifetime is one-time and forever — no period or countdown to show.
+  if (user.plan === "lifetime") {
+    return {
+      paid: true,
+      forever: true,
+      cancelled: user.membershipStatus === "cancelled",
+    };
+  }
+  const cycle = user.plan === "annual" ? 365 * DAY : CYCLE;
   const since = user.memberSince ?? Date.now();
   const now = Date.now();
-  const cyclesPassed = Math.max(0, Math.floor((now - since) / CYCLE));
-  const periodStart = since + cyclesPassed * CYCLE;
-  const periodEnd = periodStart + CYCLE;
+  const cyclesPassed = Math.max(0, Math.floor((now - since) / cycle));
+  const periodStart = since + cyclesPassed * cycle;
+  const periodEnd = periodStart + cycle;
   const daysLeft = Math.max(0, Math.ceil((periodEnd - now) / DAY));
-  const progress = Math.min(1, Math.max(0, (now - periodStart) / CYCLE));
+  const progress = Math.min(1, Math.max(0, (now - periodStart) / cycle));
   return {
     paid: true,
+    forever: false,
     cancelled: user.membershipStatus === "cancelled",
     periodStart,
     periodEnd,
@@ -145,9 +157,10 @@ export function Account({ initialTab = "profile" }: { initialTab?: AccountTab })
     setFbSent(true);
   }
 
-  const cancelEffective = mi.paid
-    ? fmtDate(mi.periodEnd!)
-    : "the end of your period";
+  const cancelEffective =
+    mi.paid && !mi.forever
+      ? fmtDate(mi.periodEnd!)
+      : "the end of your period";
 
   return (
     <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
@@ -267,7 +280,7 @@ export function Account({ initialTab = "profile" }: { initialTab?: AccountTab })
                   </span>
                 </div>
 
-                {mi.paid && (
+                {mi.paid && !mi.forever && (
                   <>
                     <div className="mt-6 grid gap-px overflow-hidden rounded border border-line bg-line sm:grid-cols-3">
                       <div className="bg-paper p-5">
@@ -283,9 +296,7 @@ export function Account({ initialTab = "profile" }: { initialTab?: AccountTab })
                         </p>
                       </div>
                       <div className="bg-paper p-5">
-                        <p className="mark">
-                          {mi.cancelled ? "Access until" : "Renews"}
-                        </p>
+                        <p className="mark">Access until</p>
                         <p className="mt-2 font-serif text-base text-brown">
                           {fmtDate(mi.periodEnd!)}
                         </p>
@@ -300,6 +311,15 @@ export function Account({ initialTab = "profile" }: { initialTab?: AccountTab })
                   </>
                 )}
 
+                {mi.paid && mi.forever && (
+                  <div className="mt-6 rounded border border-line bg-paper p-5 text-center">
+                    <p className="mark">Access</p>
+                    <p className="mt-2 font-serif text-xl text-amber">
+                      Forever — the sanctuary stays open for good.
+                    </p>
+                  </div>
+                )}
+
                 <p className="mt-5 leading-relaxed text-brown-soft">
                   {!mi.paid
                     ? "You're on the free Reader plan — three full reads to begin. Become a Member whenever the library starts to feel like home."
@@ -309,7 +329,7 @@ export function Account({ initialTab = "profile" }: { initialTab?: AccountTab })
                 </p>
 
                 <div className="mt-6 flex flex-wrap items-center gap-3">
-                  {mi.paid && !mi.cancelled && (
+                  {mi.paid && !mi.forever && !mi.cancelled && (
                     <Button variant="soft" size="sm" onClick={openCancel}>
                       Cancel membership
                     </Button>

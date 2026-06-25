@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { cx } from "@/lib/cx";
 import type { ListenScope, VoiceGender } from "@/lib/tts";
+import type { SentenceTiming } from "@/lib/tts/types";
+import { SentenceHighlighter } from "./sentenceHighlighter";
 
 // "Listen to this chapter" — a warm, unhurried player. The voice is meant to
 // feel like someone reading to you, so the controls stay quiet and few:
@@ -26,6 +28,12 @@ export function ListenToChapter({
   const audioRef = useRef<HTMLAudioElement | null>(null);
   // Which voice the element's current src belongs to (null = nothing loaded).
   const loadedVoice = useRef<VoiceGender | null>(null);
+
+  // Sentence highlighting: the controller, the rAF loop handle, and a per-voice
+  // cache of timing maps so toggling voices back is instant.
+  const highlighterRef = useRef<SentenceHighlighter | null>(null);
+  const rafRef = useRef<number | null>(null);
+  const timingsCache = useRef<Map<VoiceGender, SentenceTiming[]>>(new Map());
 
   const [voice, setVoice] = useState<VoiceGender>("female");
   const [speed, setSpeed] = useState<number>(1);
@@ -60,6 +68,9 @@ export function ListenToChapter({
       el.load();
     }
     loadedVoice.current = null;
+    timingsCache.current.clear();
+    highlighterRef.current?.clear();
+    stopLoop();
     setPlaying(false);
     setState("idle");
     setError(null);
@@ -68,11 +79,82 @@ export function ListenToChapter({
     setDuration(0);
   }, [scope]);
 
-  function loadVoice(v: VoiceGender, resumeAt = 0) {
+  // Create the sentence highlighter once, on mount; tear it down on unmount.
+  useEffect(() => {
+    highlighterRef.current = new SentenceHighlighter();
+    return () => {
+      highlighterRef.current?.clear();
+      stopLoop();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  function stopLoop() {
+    if (rafRef.current != null) {
+      cancelAnimationFrame(rafRef.current);
+      rafRef.current = null;
+    }
+  }
+
+  // A high-frequency loop (≈60fps) that nudges the highlighter with the live
+  // playhead. Far smoother than the ~4Hz `timeupdate` event, and it touches the
+  // DOM only when the active sentence actually changes.
+  function startLoop() {
+    stopLoop();
+    const step = () => {
+      const el = audioRef.current;
+      if (el && !el.paused && !el.ended) {
+        highlighterRef.current?.tick(el.currentTime * 1000);
+        rafRef.current = requestAnimationFrame(step);
+      } else {
+        rafRef.current = null;
+      }
+    };
+    rafRef.current = requestAnimationFrame(step);
+  }
+
+  // The timing map for a voice — cached so replays/toggles don't refetch. On a
+  // cold chapter this request also generates and caches the audio, so the
+  // audio <source> set just after is a cache hit.
+  async function fetchTimings(
+    v: VoiceGender,
+  ): Promise<{ sentences?: SentenceTiming[]; error?: string }> {
+    const cached = timingsCache.current.get(v);
+    if (cached) return { sentences: cached };
+    try {
+      const res = await fetch(
+        `/api/tts/timings?slug=${encodeURIComponent(slug)}&voice=${v}&scope=${scope}`,
+      );
+      const body = await res.json().catch(() => null);
+      if (!res.ok) {
+        return { error: body?.error ?? "We couldn't prepare the reading." };
+      }
+      const sentences: SentenceTiming[] = body?.sentences ?? [];
+      timingsCache.current.set(v, sentences);
+      return { sentences };
+    } catch {
+      return { error: "We couldn't reach the voice service just now." };
+    }
+  }
+
+  async function loadVoice(v: VoiceGender, resumeAt = 0) {
     const el = audioRef.current;
     if (!el) return;
+    highlighterRef.current?.clear();
     setError(null);
     setState("loading");
+
+    // Prepare the timing map first; on a cold chapter this generates and caches
+    // both the timings and the audio, so the src assignment below is instant.
+    const timings = await fetchTimings(v);
+    if (timings.error) {
+      setState("error");
+      setError(timings.error);
+      setPlaying(false);
+      return;
+    }
+    highlighterRef.current?.setTimings(timings.sentences ?? []);
+
     el.src = srcFor(v);
     loadedVoice.current = v;
     el.playbackRate = speed;
@@ -85,7 +167,7 @@ export function ListenToChapter({
             el.currentTime = resumeAt;
           }
         } catch {
-          /* seeking a still-streaming source may not be possible yet */
+          /* seeking a still-loading source may not be possible yet */
         }
         el.removeEventListener("canplay", seek);
       };
@@ -265,18 +347,29 @@ export function ListenToChapter({
       <audio
         ref={audioRef}
         preload="none"
-        onPlay={() => setPlaying(true)}
-        onPause={() => setPlaying(false)}
+        onPlay={() => {
+          setPlaying(true);
+          startLoop();
+        }}
+        onPause={() => {
+          setPlaying(false);
+          stopLoop();
+          highlighterRef.current?.clear();
+        }}
         onWaiting={() => setState("loading")}
         onCanPlay={() => setState((s) => (s === "loading" ? "ready" : s))}
         onPlaying={() => setState("ready")}
         onEnded={() => {
           setPlaying(false);
+          stopLoop();
+          highlighterRef.current?.clear();
           setProgress(0);
           setElapsed(0);
         }}
         onError={() => {
           setPlaying(false);
+          stopLoop();
+          highlighterRef.current?.clear();
           setState("error");
           if (loadedVoice.current) void explainError(loadedVoice.current);
         }}

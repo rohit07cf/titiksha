@@ -52,3 +52,29 @@ export async function writeCachedAudio(
     // we just don't keep a copy this time.
   }
 }
+
+// ── Companion JSON cache (per-sentence timing maps live beside the audio) ──
+
+export async function readCachedJson<T>(key: string): Promise<T | null> {
+  const file = path.join(cacheDir(), `${key}.json`);
+  if (!existsSync(file)) return null;
+  try {
+    return JSON.parse(await readFile(file, "utf8")) as T;
+  } catch {
+    return null;
+  }
+}
+
+export async function writeCachedJson(
+  key: string,
+  value: unknown,
+): Promise<void> {
+  const dir = cacheDir();
+  const file = path.join(dir, `${key}.json`);
+  try {
+    if (!existsSync(dir)) await mkdir(dir, { recursive: true });
+    await writeFile(file, JSON.stringify(value));
+  } catch {
+    /* non-fatal — we just regenerate next time */
+  }
+}
