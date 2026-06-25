@@ -52,7 +52,7 @@ export function ReflectionBar() {
   const lensCat = result?.cat ? categoryBySlug[result.cat] : null;
 
   return (
-    <section className="mx-auto max-w-2xl">
+    <section>
       <div className="rounded-[16px] border border-seal/50 bg-paper-warm p-8 shadow-soft sm:p-10">
         <span className="font-mono text-[0.64rem] uppercase tracking-[0.22em] text-amber">
           The reflection bar
