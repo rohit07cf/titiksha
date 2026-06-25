@@ -1,23 +1,13 @@
 import { createHash } from "node:crypto";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
-import { existsSync } from "node:fs";
-import path from "node:path";
-import os from "node:os";
+import { getTtsStorage } from "./storage";
 
-// A small on-disk cache for synthesized chapter audio. Neural speech costs
-// money per generation, but a given chapter+voice never changes — so we pay
-// for each unique reading exactly once, then serve it instantly and for free
-// forever after.
+// A small cache for synthesized chapter audio. Neural speech costs money per
+// generation, but a given chapter+voice never changes — so we pay for each
+// unique reading exactly once, then serve it instantly and for free forever.
 //
-// Cache location: a project-local `.tts-cache/` in writable environments,
-// falling back to the OS temp dir on read-only/serverless filesystems.
-
-function cacheDir(): string {
-  const local = path.join(process.cwd(), ".tts-cache");
-  // process.cwd() is writable in dev and `next start`; on read-only hosts we
-  // fall back to tmp (ephemeral, but still avoids re-paying within a run).
-  return process.env.TTS_CACHE_DIR?.trim() || local || path.join(os.tmpdir(), "titiksha-tts");
-}
+// The backing store is pluggable (see ./storage): disk by default, S3 when
+// TTS_S3_BUCKET is set. The keying and the four functions below are the stable
+// public API — callers never see which backend is active.
 
 /** A stable key from everything that affects the audio bytes. */
 export function cacheKey(parts: Record<string, string>): string {
@@ -28,53 +18,30 @@ export function cacheKey(parts: Record<string, string>): string {
   return createHash("sha256").update(raw).digest("hex");
 }
 
-export async function readCachedAudio(key: string): Promise<Buffer | null> {
-  const file = path.join(cacheDir(), `${key}.mp3`);
-  if (!existsSync(file)) return null;
-  try {
-    return await readFile(file);
-  } catch {
-    return null;
-  }
+export function readCachedAudio(key: string): Promise<Buffer | null> {
+  return getTtsStorage().readBytes(`${key}.mp3`);
 }
 
-export async function writeCachedAudio(
-  key: string,
-  audio: Buffer,
-): Promise<void> {
-  const dir = cacheDir();
-  const file = path.join(dir, `${key}.mp3`);
-  try {
-    if (!existsSync(dir)) await mkdir(dir, { recursive: true });
-    await writeFile(file, audio);
-  } catch {
-    // A failed cache write is non-fatal: the listener still gets their audio,
-    // we just don't keep a copy this time.
-  }
+export async function writeCachedAudio(key: string, audio: Buffer): Promise<void> {
+  await getTtsStorage().writeBytes(`${key}.mp3`, audio, "audio/mpeg");
 }
 
 // ── Companion JSON cache (per-sentence timing maps live beside the audio) ──
 
 export async function readCachedJson<T>(key: string): Promise<T | null> {
-  const file = path.join(cacheDir(), `${key}.json`);
-  if (!existsSync(file)) return null;
+  const buf = await getTtsStorage().readBytes(`${key}.json`);
+  if (!buf) return null;
   try {
-    return JSON.parse(await readFile(file, "utf8")) as T;
+    return JSON.parse(buf.toString("utf8")) as T;
   } catch {
     return null;
   }
 }
 
-export async function writeCachedJson(
-  key: string,
-  value: unknown,
-): Promise<void> {
-  const dir = cacheDir();
-  const file = path.join(dir, `${key}.json`);
-  try {
-    if (!existsSync(dir)) await mkdir(dir, { recursive: true });
-    await writeFile(file, JSON.stringify(value));
-  } catch {
-    /* non-fatal — we just regenerate next time */
-  }
+export async function writeCachedJson(key: string, value: unknown): Promise<void> {
+  await getTtsStorage().writeBytes(
+    `${key}.json`,
+    Buffer.from(JSON.stringify(value)),
+    "application/json",
+  );
 }

@@ -1,0 +1,47 @@
+// Titiksha — Reflection Bar hybrid-search store.
+//
+// This schema mirrors prisma/init.sql (the authoritative DDL, which also adds
+// the pgvector extension and the HNSW index that Prisma can't express). Apply
+// init.sql with psql, then run `npx prisma generate` to build the typed client.
+// The `embedding` column is an Unsupported pgvector type — it is read/written
+// via raw SQL (see src/lib/reflect/ingest.ts and the /api/reflect route), never
+// through the typed client.
+
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["postgresqlExtensions"]
+}
+
+datasource db {
+  provider   = "postgresql"
+  url        = env("DATABASE_URL")
+  extensions = [vector]
+}
+
+/// High-level archetypal track for one reading.
+model Article {
+  id              String         @id @default(cuid())
+  title           String
+  slug            String         @unique
+  category        String
+  /// Archetype-matching fallback: 'lost' | 'rejected' | 'burned_out' | 'anxious'
+  emotional_state String
+  created_at      DateTime       @default(now())
+  chunks          ArticleChunk[]
+}
+
+/// One granular prose block (paragraph) of a reading, with its embedding.
+model ArticleChunk {
+  id             String  @id @default(cuid())
+  article_id     String
+  content        String
+  /// pgvector column — written/queried via raw SQL only (Unsupported type).
+  embedding      Unsupported("vector(1536)")?
+  /// Generated full-text vector (lexical signal for hybrid search). Managed by
+  /// init.sql — Postgres keeps it in sync; never written through the client.
+  content_tsv    Unsupported("tsvector")?
+  sequence_order Int
+  article        Article @relation(fields: [article_id], references: [id], onDelete: Cascade)
+
+  @@index([article_id])
+}
