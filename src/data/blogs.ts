@@ -13,7 +13,6 @@ export const blogs: Blog[] = [
     title: "Why Some People Recover Faster Than Others",
     category: "resilience",
     moods: ["burned-out", "lost"],
-    author: "Maya Iyer",
     readingMins: 6,
     excerpt:
       "It isn't grit, and it isn't luck. The difference is quieter, and far more learnable than it looks.",
@@ -33,7 +32,6 @@ export const blogs: Blog[] = [
     title: "The Psychology of Starting Again",
     category: "resilience",
     moods: ["lost", "rejected", "starting-again", "burned-out"],
-    author: "Devang Rao",
     readingMins: 7,
     excerpt:
       "Starting again does not mean you are back at zero. It means you are finally honest about what no longer carries you.",
@@ -71,7 +69,6 @@ export const blogs: Blog[] = [
     title: "How to Rebuild After Failure",
     category: "resilience",
     moods: ["rejected", "lost", "starting-again"],
-    author: "Maya Iyer",
     readingMins: 7,
     excerpt:
       "Failure is loud. Rebuilding is quiet. This is a letter for the long, unglamorous middle.",
@@ -91,7 +88,6 @@ export const blogs: Blog[] = [
     title: "Burnout Is Not What You Think",
     category: "resilience",
     moods: ["burned-out", "lost", "starting-again", "rejected"],
-    author: "Maya Iyer",
     readingMins: 8,
     excerpt:
       "Burnout is not always the result of working too hard. Sometimes it is the result of carrying too much without enough hope, meaning, or recovery.",
@@ -126,7 +122,6 @@ export const blogs: Blog[] = [
     title: "The Metric Nobody Tracks",
     category: "resilience",
     moods: ["burned-out", "starting-again", "lost", "hopeful"],
-    author: "Maya Iyer",
     readingMins: 9,
     excerpt:
       "What if the most important measure of progress is not how often you fall, but how quickly you return?",
@@ -160,7 +155,6 @@ export const blogs: Blog[] = [
     title: "The Future You Had to Let Go Of",
     category: "resilience",
     moods: ["lost", "starting-again", "burned-out"],
-    author: "Maya Iyer",
     readingMins: 10,
     excerpt:
       "Some of the deepest grief in life comes not from losing what we had, but from losing what we thought we would have.",
@@ -200,7 +194,6 @@ export const blogs: Blog[] = [
     title: "What Rejection Does to the Brain",
     category: "neuroscience",
     moods: ["rejected", "lost", "burned-out", "starting-again"],
-    author: "Dr. Anil Verma",
     readingMins: 8,
     excerpt:
       "Rejection feels personal because the brain experiences it as a threat. Understanding that response can make the experience easier to carry.",
@@ -232,7 +225,6 @@ export const blogs: Blog[] = [
     title: "Why Uncertainty Feels So Painful",
     category: "neuroscience",
     moods: ["lost", "burned-out"],
-    author: "Dr. Anil Verma",
     readingMins: 5,
     excerpt:
       "We can endure bad news better than no news. The brain would rather suffer than not know — and there's a reason.",
@@ -251,7 +243,6 @@ export const blogs: Blog[] = [
     title: "The Neuroscience of Persistence",
     category: "neuroscience",
     moods: ["starting-again", "hopeful"],
-    author: "Dr. Lina Mathur",
     readingMins: 6,
     excerpt:
       "Persistence isn't a moral virtue you either have or lack. It's a circuit — and circuits can be trained.",
@@ -270,7 +261,6 @@ export const blogs: Blog[] = [
     title: "Why Your Mind Keeps Returning to the Same Thought",
     category: "neuroscience",
     moods: ["lost", "burned-out", "rejected"],
-    author: "Dr. Anil Verma",
     readingMins: 9,
     excerpt:
       "The mind often revisits painful thoughts because it is searching for resolution. Unfortunately, some experiences ask for acceptance rather than analysis.",
@@ -304,7 +294,6 @@ export const blogs: Blog[] = [
     title: "The Voice That Questions Everything",
     category: "neuroscience",
     moods: ["lost", "starting-again", "hopeful"],
-    author: "Dr. Lina Mathur",
     readingMins: 9,
     excerpt:
       "Self-doubt often feels like evidence that something is wrong. More often, it is evidence that something matters.",
@@ -341,7 +330,6 @@ export const blogs: Blog[] = [
     category: "ancient-wisdom",
     series: { name: "The Upanishads for Modern Life", part: 1, total: 50 },
     moods: ["lost", "rejected", "burned-out", "hopeful"],
-    author: "Dr. Anil Verma",
     readingMins: 7,
     excerpt:
       "Your mind narrates endless verdicts about who you are. An old practice answers each one with two quiet words — not this — and points you back to the self beneath the noise.",
@@ -367,7 +355,6 @@ export const blogs: Blog[] = [
     category: "ancient-wisdom",
     series: { name: "The Upanishads for Modern Life", part: 2, total: 50 },
     moods: ["lost", "rejected", "burned-out", "starting-again"],
-    author: "Maya Iyer",
     readingMins: 9,
     excerpt:
       "You can do everything right and still hear life say no — or not yet. The quieter strength was never about controlling the outcome. It is about staying yourself when the outcome refuses to cooperate.",
@@ -401,7 +388,6 @@ export const blogs: Blog[] = [
     category: "ancient-wisdom",
     series: { name: "The Upanishads for Modern Life", part: 3, total: 50 },
     moods: ["rejected", "lost", "burned-out", "hopeful"],
-    author: "Maya Iyer",
     readingMins: 8,
     excerpt:
       "The wound is real. But so much of what hurts is the second arrow — the part where we refuse to accept that it happened at all. This is about quietly laying that one down.",
@@ -433,7 +419,6 @@ export const blogs: Blog[] = [
     category: "ancient-wisdom",
     series: { name: "The Upanishads for Modern Life", part: 4, total: 50 },
     moods: ["burned-out", "lost", "hopeful"],
-    author: "Dr. Lina Mathur",
     readingMins: 8,
     excerpt:
       "You finally get the thing you were sure would complete you — and weeks later the finish line has quietly moved again. On why happiness keeps asking us to wait, and what the Upanishads noticed about it long ago.",
@@ -464,7 +449,6 @@ export const blogs: Blog[] = [
     category: "ancient-wisdom",
     series: { name: "The Upanishads for Modern Life", part: 5, total: 50 },
     moods: ["lost", "burned-out", "hopeful"],
-    author: "Dr. Anil Verma",
     readingMins: 8,
     excerpt:
       "Your mind never stops talking — predicting, replaying, worrying — and somewhere along the way you began obeying every word. An old idea about the quiet part of you that can watch a thought without becoming it.",
@@ -494,7 +478,6 @@ export const blogs: Blog[] = [
     category: "ancient-wisdom",
     series: { name: "The Upanishads for Modern Life", part: 6, total: 50 },
     moods: ["lost", "rejected", "hopeful", "starting-again"],
-    author: "Devang Rao",
     readingMins: 9,
     excerpt:
       "Fear feels heaviest when we face it alone. An old Upanishadic insight into why so much of what frightens us is really the loneliness wrapped around the danger — and what changes when connection returns.",
@@ -524,7 +507,6 @@ export const blogs: Blog[] = [
     category: "ancient-wisdom",
     series: { name: "The Upanishads for Modern Life", part: 7, total: 50 },
     moods: ["burned-out", "lost", "hopeful"],
-    author: "Dr. Lina Mathur",
     readingMins: 9,
     excerpt:
       "Some things feel good in the moment and still leave you faintly empty an hour later. The old idea of ananda — and why the fullness you keep reaching for is quieter than any pleasure you can chase.",
@@ -554,7 +536,6 @@ export const blogs: Blog[] = [
     category: "ancient-wisdom",
     series: { name: "The Upanishads for Modern Life", part: 8, total: 50 },
     moods: ["lost", "burned-out", "hopeful", "starting-again"],
-    author: "Devang Rao",
     readingMins: 9,
     excerpt:
       "You got the thing you were sure would complete you — and something stayed unsettled. A reflection on the possibility that our pursuits are clues, each pointing toward a deeper search we have not yet named.",
@@ -582,7 +563,6 @@ export const blogs: Blog[] = [
     category: "ancient-wisdom",
     series: { name: "The Upanishads for Modern Life", part: 9, total: 50 },
     moods: ["burned-out", "lost", "hopeful"],
-    author: "Sahil Mehta",
     readingMins: 9,
     excerpt:
       "We fill nearly every waking moment with input — and then wonder why our own voice has gone quiet. An invitation to the kind of stillness in which the answers you're seeking can finally be heard.",
@@ -611,7 +591,6 @@ export const blogs: Blog[] = [
     category: "ancient-wisdom",
     series: { name: "The Upanishads for Modern Life", part: 10, total: 50 },
     moods: ["rejected", "lost", "burned-out", "hopeful"],
-    author: "Maya Iyer",
     readingMins: 9,
     excerpt:
       "Almost everyone carries a quiet voice that says: you're not enough. A reflection on where that voice comes from, why no achievement ever silences it, and the old idea that your worth was never something you had to earn.",
@@ -639,7 +618,6 @@ export const blogs: Blog[] = [
     category: "ancient-wisdom",
     series: { name: "The Upanishads for Modern Life", part: 11, total: 50 },
     moods: ["rejected", "lost", "starting-again", "hopeful"],
-    author: "Devang Rao",
     readingMins: 9,
     excerpt:
       "Rejection collapses, within minutes, from 'they chose someone else' into 'something is wrong with me.' But the deepest wound is often the loss of the version of yourself you imagined that outcome would let you become.",
@@ -667,7 +645,6 @@ export const blogs: Blog[] = [
     category: "ancient-wisdom",
     series: { name: "The Upanishads for Modern Life", part: 12, total: 50 },
     moods: ["burned-out", "lost", "hopeful"],
-    author: "Sahil Mehta",
     readingMins: 9,
     excerpt:
       "We pour enormous energy into managing things that haven't happened yet — and call it responsibility. A look at the quiet difference between effort and control, and the lightness that comes from knowing which is which.",
@@ -694,7 +671,6 @@ export const blogs: Blog[] = [
     category: "ancient-wisdom",
     series: { name: "The Upanishads for Modern Life", part: 13, total: 50 },
     moods: ["lost", "burned-out", "hopeful", "starting-again"],
-    author: "Maya Iyer",
     readingMins: 9,
     excerpt:
       "You reached the summit, and a quiet question surfaced where fulfillment was supposed to be: is this all? A reflection on why success and meaning are not the same — and the old idea of dharma, a life that fits rather than merely impresses.",
@@ -720,7 +696,6 @@ export const blogs: Blog[] = [
     category: "ancient-wisdom",
     series: { name: "The Upanishads for Modern Life", part: 14, total: 50 },
     moods: ["lost", "starting-again", "hopeful"],
-    author: "Devang Rao",
     readingMins: 9,
     excerpt:
       "We keep believing that once we finally know how things turn out, we can relax — and the knowing never comes. A reflection on uncertainty not as life's flaw but as its medium, and the quiet courage of moving before you are sure.",
@@ -747,7 +722,6 @@ export const blogs: Blog[] = [
     category: "ancient-wisdom",
     series: { name: "The Upanishads for Modern Life", part: 15, total: 50 },
     moods: ["burned-out", "lost", "hopeful"],
-    author: "Dr. Lina Mathur",
     readingMins: 9,
     excerpt:
       "Wanting a result too much can quietly make you worse at earning it. The difference between commitment and attachment — and why letting go of the outcome is not indifference, but freedom.",
@@ -775,7 +749,6 @@ export const blogs: Blog[] = [
     category: "ancient-wisdom",
     series: { name: "The Upanishads for Modern Life", part: 16, total: 50 },
     moods: ["burned-out", "lost", "hopeful"],
-    author: "Dr. Lina Mathur",
     readingMins: 9,
     excerpt:
       "We are taught that more is always better — and then quietly discover that more rarely feels like enough. On the forgotten question the Upanishads kept returning to: not how to get more, but how to recognize what is already here.",
@@ -800,7 +773,6 @@ export const blogs: Blog[] = [
     category: "ancient-wisdom",
     series: { name: "The Upanishads for Modern Life", part: 17, total: 50 },
     moods: ["burned-out", "lost", "hopeful"],
-    author: "Dr. Anil Verma",
     readingMins: 9,
     excerpt:
       "So many of us quietly postpone happiness until we become someone better — and life keeps moving while we negotiate with the future. A gentle look at the habit of waiting, and what the Upanishads noticed about the life that is already here.",
@@ -826,7 +798,6 @@ export const blogs: Blog[] = [
     category: "ancient-wisdom",
     series: { name: "The Upanishads for Modern Life", part: 18, total: 50 },
     moods: ["burned-out", "lost", "hopeful"],
-    author: "Maya Iyer",
     readingMins: 9,
     excerpt:
       "Most of us spend our days in two places that don't quite exist — the past and the future — while the only life we actually have goes on quietly in a present we keep stepping out of. A gentle look at where our attention really lives.",
@@ -852,7 +823,6 @@ export const blogs: Blog[] = [
     title: "The People Who Won Late",
     category: "underdog-stories",
     moods: ["lost", "starting-again", "hopeful", "rejected"],
-    author: "Priya Nair",
     readingMins: 8,
     excerpt:
       "Many people spend years believing they are behind. History is full of people who only looked successful after everyone stopped paying attention.",
@@ -886,7 +856,6 @@ export const blogs: Blog[] = [
     title: "Why Underdogs Become Dangerous",
     category: "underdog-stories",
     moods: ["rejected", "hopeful"],
-    author: "Priya Nair",
     readingMins: 5,
     excerpt:
       "There is a strange freedom in being counted out — and the people who find it become very hard to stop.",
@@ -905,7 +874,6 @@ export const blogs: Blog[] = [
     title: "The Quiet Power of Being Counted Out",
     category: "underdog-stories",
     moods: ["rejected", "lost"],
-    author: "Sahil Mehta",
     readingMins: 6,
     excerpt:
       "Being overlooked feels like a wound. Sometimes it's a hiding place where something strong can grow undisturbed.",
@@ -923,7 +891,6 @@ export const blogs: Blog[] = [
     title: "The Man Who Did His Best Work at 57",
     category: "underdog-stories",
     moods: ["hopeful", "starting-again", "lost"],
-    author: "Priya Nair",
     readingMins: 10,
     excerpt:
       "John Goodenough helped transform modern life with work that arrived decades into his career. His story challenges the belief that meaningful contributions belong only to the young.",
@@ -954,7 +921,6 @@ export const blogs: Blog[] = [
     title: "The Man Who Refused to Let Suffering Have the Final Word",
     category: "underdog-stories",
     moods: ["lost", "burned-out", "hopeful", "starting-again"],
-    author: "Sahil Mehta",
     readingMins: 9,
     excerpt:
       "Stripped of almost everything inside a concentration camp, the psychiatrist Viktor Frankl found the one thing that could not be taken — and built a life's work on it. A story about meaning when life becomes unbearable.",
@@ -983,7 +949,6 @@ export const blogs: Blog[] = [
     title: "The Train Took Her Leg. It Did Not Take Her Future.",
     category: "underdog-stories",
     moods: ["lost", "starting-again", "hopeful", "rejected"],
-    author: "Priya Nair",
     readingMins: 9,
     excerpt:
       "One day a national athlete; the next, gravely injured beside the railway tracks. After losing her leg, Arunima Sinha made a decision far more radical than any climb — that a life so violently interrupted might still have a future worth building.",
@@ -1012,7 +977,6 @@ export const blogs: Blog[] = [
     title: "The Man Who Kept Going After Every Defeat",
     category: "underdog-stories",
     moods: ["rejected", "lost", "starting-again", "hopeful"],
-    author: "Sahil Mehta",
     readingMins: 9,
     excerpt:
       "His path to the office he's remembered for was never a clean upward line — it was studded with a failed business, years of debt, deep grief, and one lost election after another. A reflection on what it takes to keep going when the results refuse to arrive.",
@@ -1039,7 +1003,6 @@ export const blogs: Blog[] = [
     title: "The Engineer Who Was Told He Wasn't Good Enough",
     category: "underdog-stories",
     moods: ["rejected", "lost", "starting-again", "hopeful"],
-    author: "Priya Nair",
     readingMins: 9,
     excerpt:
       "He submitted fifty piston rings; only three passed. His work was judged, plainly, not good enough. A reflection on Soichiro Honda, the rejection that tried to define him, and the quiet refusal to let it.",
@@ -1066,7 +1029,6 @@ export const blogs: Blog[] = [
     title: "The Years Nobody Saw",
     category: "underdog-stories",
     moods: ["lost", "starting-again", "hopeful", "rejected"],
-    author: "Sahil Mehta",
     readingMins: 9,
     excerpt:
       "Before millions had read a word she wrote, J.K. Rowling spent years building, in obscurity and uncertainty, a world nobody yet wanted. A reflection on the invisible phase — the long, unseen stretch where most meaningful work happens, and where most people quietly stop.",
@@ -1095,7 +1057,6 @@ export const blogs: Blog[] = [
     title: "Why Motivation Disappears After Three Days",
     category: "motivation",
     moods: ["burned-out", "starting-again"],
-    author: "Devang Rao",
     readingMins: 5,
     excerpt:
       "You start strong, and by day four it's gone. This is not a character flaw. It's exactly how motivation is built to behave.",
@@ -1114,7 +1075,6 @@ export const blogs: Blog[] = [
     title: "Stop Waiting to Feel Ready",
     category: "motivation",
     moods: ["lost", "starting-again"],
-    author: "Devang Rao",
     readingMins: 4,
     excerpt:
       "Readiness is not a feeling that arrives before the leap. It's a feeling you earn on the way down.",
@@ -1131,7 +1091,6 @@ export const blogs: Blog[] = [
     title: "Discipline Is Recovery From Yesterday",
     category: "motivation",
     moods: ["burned-out", "starting-again"],
-    author: "Maya Iyer",
     readingMins: 5,
     excerpt:
       "We treat discipline as punishment. What if it's the opposite — the gentlest way to keep a promise to yourself?",
@@ -1152,7 +1111,6 @@ export const blogs: Blog[] = [
     title: "A Letter to Someone Starting Again",
     category: "inspiration",
     moods: ["starting-again", "lost", "rejected"],
-    author: "The Titiksha Letters",
     readingMins: 4,
     excerpt:
       "If today is a beginning you didn't choose, this one is for you. Read it slowly.",
@@ -1169,7 +1127,6 @@ export const blogs: Blog[] = [
     title: "The Beauty of Not Quitting",
     category: "inspiration",
     moods: ["burned-out", "hopeful"],
-    author: "The Titiksha Letters",
     readingMins: 5,
     excerpt:
       "Not the dramatic, fist-in-the-air kind. The quiet kind — the showing up again on the gray, ordinary morning.",
@@ -1188,7 +1145,6 @@ export const blogs: Blog[] = [
     title: "You Are Not Behind, You Are Becoming",
     category: "inspiration",
     moods: ["lost", "hopeful", "starting-again"],
-    author: "The Titiksha Letters",
     readingMins: 4,
     excerpt:
       "The feeling of being behind is almost always a comparison in disguise. Here's how to set it down.",
@@ -1205,7 +1161,6 @@ export const blogs: Blog[] = [
     title: "You Are Not Behind. You Are Comparing Drafts.",
     category: "inspiration",
     moods: ["lost", "hopeful", "starting-again", "rejected"],
-    author: "The Titiksha Letters",
     readingMins: 8,
     excerpt:
       "Most people are not behind. They are comparing the messy reality of their lives to carefully edited versions of someone else's.",
@@ -1239,7 +1194,6 @@ export const blogs: Blog[] = [
     title: "The Loneliness of Outgrowing Your Old Life",
     category: "inspiration",
     moods: ["lost", "starting-again", "hopeful"],
-    author: "Maya Iyer",
     readingMins: 9,
     excerpt:
       "Sometimes the loneliness you feel is not the absence of connection. It is the space between who you were and who you are becoming.",
@@ -1271,7 +1225,6 @@ export const blogs: Blog[] = [
     title: "Books That Help You Recover",
     category: "reading",
     moods: ["burned-out", "lost"],
-    author: "Sahil Mehta",
     readingMins: 5,
     excerpt:
       "Not self-help with a megaphone. The quiet books — the ones that sit beside you and don't ask you to be okay yet.",
@@ -1290,7 +1243,6 @@ export const blogs: Blog[] = [
     title: "Why Reading Changes Your Inner Voice",
     category: "reading",
     moods: ["burned-out", "hopeful"],
-    author: "Sahil Mehta",
     readingMins: 6,
     excerpt:
       "The voice in your head wasn't born harsh. It was taught. And it can be re-taught, one good sentence at a time.",
@@ -1310,7 +1262,6 @@ export const blogs: Blog[] = [
     title: "How Biographies Build Resilience",
     category: "reading",
     moods: ["rejected", "lost", "starting-again"],
-    author: "Priya Nair",
     readingMins: 5,
     excerpt:
       "Every admired life, read closely, is mostly setbacks. Biographies hand you the one thing your own story hides: the middle.",
@@ -1329,7 +1280,6 @@ export const blogs: Blog[] = [
     title: "The Quiet Way Reading Changes You",
     category: "reading",
     moods: ["hopeful", "lost", "starting-again"],
-    author: "Sahil Mehta",
     readingMins: 9,
     excerpt:
       "Most books do not change your life overnight. They change the way you see your life, one idea at a time.",

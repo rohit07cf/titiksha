@@ -18,9 +18,13 @@ export interface ReflectResponse {
   articles: ReflectionArticle[];
 }
 
-/** True when a live backend is configured. */
+/**
+ * True when the ReflectionBar should call the live hybrid endpoint instead of
+ * the deterministic offline matcher. Set NEXT_PUBLIC_REFLECT_LIVE=1 to enable;
+ * NEXT_PUBLIC_API_URL stays optional (empty → same-origin /api/reflect).
+ */
 export function reflectionApiEnabled(): boolean {
-  return Boolean(process.env.NEXT_PUBLIC_API_URL);
+  return process.env.NEXT_PUBLIC_REFLECT_LIVE === "1";
 }
 
 export async function fetchReflection(text: string): Promise<ReflectResponse> {

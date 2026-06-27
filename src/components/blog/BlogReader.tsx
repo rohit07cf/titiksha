@@ -125,8 +125,6 @@ export function BlogReader({ blog }: { blog: Blog }) {
         </p>
 
         <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[0.68rem] uppercase tracking-[0.12em] text-brown-faint">
-          <span>{blog.author}</span>
-          <span aria-hidden>·</span>
           <span>{blog.readingMins} min, unhurried</span>
           {hydrated && (
             <>

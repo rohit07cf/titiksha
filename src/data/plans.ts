@@ -1,9 +1,10 @@
 import type { Plan } from "@/lib/types";
 
-// Membership framed as continuing a journey, never as a transaction. Four
-// gentle tiers: a free Reader to begin, then Monthly, Annual, and a one-time
-// Lifetime. Every paid plan opens the whole sanctuary; longer commitments
-// simply cost less and add a few quiet comforts.
+// Membership framed as continuing a journey, never as a transaction. Three
+// gentle tiers: a free Reader to begin, a one-time Unlock as the easy front
+// door, and an Annual membership for those who want every new piece too. The
+// Unlock keeps today's library for good with no subscription; the membership
+// also carries the pieces we publish later.
 export const plans: Plan[] = [
   {
     id: "free",
@@ -21,22 +22,22 @@ export const plans: Plan[] = [
     cta: "Start reading",
   },
   {
-    id: "monthly",
-    name: "Monthly",
-    price: "₹299",
-    cadence: "per month",
-    access: "1 month of access",
-    tagline: "The whole library, open whenever you need it.",
+    id: "unlock",
+    name: "Unlock",
+    price: "₹99",
+    cadence: "one time",
+    badge: "Start here",
+    access: "Yours for good",
+    tagline: "Open the whole library as it stands — once, and for good.",
     features: [
-      "The full library — every recovery path, always open",
-      "Guided recovery paths for the season you're in",
-      "Listen Mode — chapters read aloud, highlighting as they're spoken",
-      "Both reading voices, at your own unhurried pace",
-      "A personal shelf for the words you'll return to",
-      "New letters, stories & science added regularly",
-      "One-time payment — no auto-renewal",
+      "The full library, open for good — every recovery path",
+      "One payment, yours forever — no subscription, ever",
+      "Listen Mode — every piece read aloud, at your pace",
+      "The mood check-in & a personal shelf",
+      "New pieces we publish later live in membership",
     ],
-    cta: "Get Monthly",
+    cta: "Unlock the library",
+    featured: true,
   },
   {
     id: "annual",
@@ -47,45 +48,56 @@ export const plans: Plan[] = [
     discount: "44% off",
     badge: "Most chosen",
     access: "1 year of access",
-    tagline:
-      "A full year in the sanctuary — for less than five months of monthly.",
+    tagline: "A full year in the sanctuary — and every new piece, as it lands.",
     features: [
-      "Everything in Monthly",
       "The full library — every recovery path, all year",
+      "Every new piece we publish, as it lands",
       "Listen Mode in both voices, on every chapter",
       "Guided recovery paths & the mood check-in",
       "Your personal shelf & quiet reading rhythm",
       "The Titiksha letter, gently in your inbox",
-      "Save ₹1,589 over paying monthly",
       "One-time payment — no auto-renewal",
     ],
     cta: "Get Annual",
-    featured: true,
+  },
+];
+
+// No longer sold, but kept so a member who joined on an older tier still has a
+// name, price, and cadence to show in their account. Not rendered on the
+// pricing page and not purchasable (see PLAN_AMOUNTS_PAISE).
+const legacyPlans: Plan[] = [
+  {
+    id: "monthly",
+    name: "Monthly",
+    price: "₹299",
+    cadence: "per month",
+    access: "1 month of access",
+    tagline: "The whole library, open whenever you need it.",
+    features: [
+      "The full library — every recovery path, always open",
+      "Listen Mode — chapters read aloud, highlighting as they're spoken",
+      "Both reading voices, at your own unhurried pace",
+      "A personal shelf for the words you'll return to",
+    ],
+    cta: "Get Monthly",
   },
   {
     id: "lifetime",
     name: "Lifetime",
     price: "₹4,999",
     cadence: "one time",
-    originalPrice: "₹7,499",
-    discount: "33% off",
-    badge: "Best value",
     access: "Forever access",
     tagline: "Pay once. The sanctuary stays open for good.",
     features: [
-      "Everything in Annual — for good",
       "The full library, open forever",
       "Listen Mode in both voices, on every chapter",
-      "The Titiksha letter, in your inbox",
       "Every future piece we write, included",
-      "Your shelf & reading rhythm, kept for life",
-      "Highest-priority support",
-      "One payment — and never again",
+      "The Titiksha letter, in your inbox",
     ],
     cta: "Get Lifetime",
   },
 ];
 
 export const planById = Object.fromEntries(
-  plans.map((p) => [p.id, p]),
+  [...plans, ...legacyPlans].map((p) => [p.id, p]),
 ) as Record<Plan["id"], Plan>;

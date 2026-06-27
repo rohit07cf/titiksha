@@ -55,8 +55,8 @@ interface MembershipInfo {
 
 function membershipInfo(user: User | null): MembershipInfo {
   if (!user || user.plan === "free") return { paid: false };
-  // Lifetime is one-time and forever — no period or countdown to show.
-  if (user.plan === "lifetime") {
+  // Unlock and Lifetime are one-time and forever — no period or countdown.
+  if (user.plan === "lifetime" || user.plan === "unlock") {
     return {
       paid: true,
       forever: true,

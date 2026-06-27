@@ -16,7 +16,7 @@ export type MoodSlug =
   | "hopeful"
   | "starting-again";
 
-export type PlanId = "free" | "monthly" | "annual" | "lifetime";
+export type PlanId = "free" | "unlock" | "monthly" | "annual" | "lifetime";
 
 export type Accent = "amber" | "forest" | "clay" | "brown";
 
@@ -39,7 +39,6 @@ export interface Blog {
   category: CategorySlug;
   /** Mood tags this piece tends to meet the reader in. */
   moods: MoodSlug[];
-  author: string;
   /** Approx. reading time in minutes. */
   readingMins: number;
   /** A short, gentle invitation shown on cards and at the top of the piece. */

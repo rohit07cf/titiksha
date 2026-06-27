@@ -7,7 +7,7 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 /**
- * POST /api/payments/create-order  { plan: "monthly" }
+ * POST /api/payments/create-order  { plan: "unlock" }
  * Creates a Razorpay order for the plan's server-decided amount and returns the
  * details the browser needs to open Checkout (including the *public* key id).
  */

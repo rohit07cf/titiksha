@@ -4,7 +4,7 @@ import { PlanCards } from "@/components/subscribe/PlanCards";
 export const metadata: Metadata = {
   title: "Membership — Titiksha",
   description:
-    "Continue your recovery journey. Open the whole library — monthly, annual, or a one-time lifetime membership.",
+    "Continue your recovery journey. Unlock the whole library once for ₹99 — yours for good, no subscription — or become an annual member and carry every new piece too.",
 };
 
 export default function SubscribePage() {
@@ -25,8 +25,8 @@ export default function SubscribePage() {
           </h1>
           <p className="mt-5 text-pretty text-lg leading-relaxed text-brown-soft">
             Your first three reads are always free. When you&apos;re ready to keep
-            going, membership keeps the whole library open — and adds a few small
-            comforts for the road.
+            going, unlock the whole library once for ₹99 — yours for good, no
+            subscription — or become a member and carry every new piece too.
           </p>
         </div>
 

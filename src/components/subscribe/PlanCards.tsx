@@ -9,8 +9,8 @@ import { Button } from "@/components/ui/Button";
 import { cx } from "@/lib/cx";
 import type { PlanId } from "@/lib/types";
 
-// Four warm cards — Reader, Monthly, Annual, Lifetime. Choosing a paid plan
-// opens Razorpay Checkout; membership is granted only after the payment is
+// Three warm cards — Reader, Unlock, Annual. Choosing a paid plan opens
+// Razorpay Checkout; membership is granted only after the payment is
 // verified server-side.
 export function PlanCards() {
   const router = useRouter();
@@ -45,8 +45,8 @@ export function PlanCards() {
   }
 
   return (
-    <div className="mx-auto max-w-6xl">
-      <div className="grid items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-4">
+    <div className="mx-auto max-w-5xl">
+      <div className="grid items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {plans.map((plan) => {
           const isCurrent = user?.plan === plan.id;
           const chosen = justChose === plan.id;

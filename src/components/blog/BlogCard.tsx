@@ -50,8 +50,7 @@ export function BlogCard({
         {blog.excerpt}
       </p>
 
-      <div className="mt-6 flex items-center justify-between font-mono text-[0.66rem] uppercase tracking-[0.12em] text-brown-faint">
-        <span>{blog.author}</span>
+      <div className="mt-6 flex items-center font-mono text-[0.66rem] uppercase tracking-[0.12em] text-brown-faint">
         <span>{blog.readingMins} min read</span>
       </div>
     </Link>

@@ -121,7 +121,7 @@ export async function startCheckout({
       amount: data.amount,
       currency: data.currency,
       name: "Titiksha",
-      description: "Monthly Member",
+      description: "Titiksha membership",
       prefill: { name: prefill?.name, email: prefill?.email },
       theme: { color: "#9A3327" }, // oxblood seal
       handler: async (response: RazorpayHandlerResponse) => {

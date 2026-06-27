@@ -48,16 +48,19 @@ Write exactly TWO sentences that gently frame why the recommended readings meet 
 - Strictly avoid corporate/productivity language, toxic positivity, and cliché motivational slogans ('crush it', 'hustle', 'stay positive').
 - Quiet, unhurried, literary tone. Speak with profound empathy. No preamble — return only the two sentences.`;
 
+// Both clients retry transient failures (connection errors, 429, 5xx) with
+// exponential backoff. We raise the default (2) so a brief outbound network
+// blip doesn't surface as a 500 to the listener.
 function getOpenAI(): OpenAI {
   const apiKey = process.env.OPENAI_API_KEY;
   if (!apiKey) throw new Error("OPENAI_API_KEY is not set.");
-  return new OpenAI({ apiKey });
+  return new OpenAI({ apiKey, maxRetries: 4, timeout: 20_000 });
 }
 
 function getAnthropic(): Anthropic {
   const apiKey = process.env.ANTHROPIC_API_KEY;
   if (!apiKey) throw new Error("ANTHROPIC_API_KEY is not set.");
-  return new Anthropic({ apiKey });
+  return new Anthropic({ apiKey, maxRetries: 4, timeout: 30_000 });
 }
 
 export async function POST(req: Request) {
