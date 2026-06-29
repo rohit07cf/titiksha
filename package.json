@@ -9,7 +9,9 @@
     "postinstall": "prisma generate",
     "prisma:generate": "prisma generate",
     "db:setup": "tsx scripts/db-setup.ts",
-    "db:seed": "tsx scripts/seed-readings.ts"
+    "db:seed": "tsx scripts/seed-readings.ts",
+    "curriculum:report": "tsx scripts/overlap-check.ts report",
+    "curriculum:check": "tsx scripts/overlap-check.ts check"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.106.0",

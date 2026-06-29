@@ -49,6 +49,13 @@ export interface Blog {
   pullQuote: string;
   /** If this piece belongs to a series, its name and place within it. */
   series?: BlogSeries;
+  /**
+   * The reader's shift in state of mind — what they carry in (`before`) versus
+   * the calmer clarity they leave with (`after`). Surfaced as the "why read
+   * this" page-curl reveal on Library cards. Optional; cards without it render
+   * no dog-ear.
+   */
+  transformation?: { before: string; after: string };
 }
 
 /** A multi-part series a blog can belong to, e.g. "The Upanishads for Modern Life". */
