@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Spectral, Spline_Sans_Mono } from "next/font/google";
-import "../globals.css";
+import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
 import { AppProvider } from "@/context/AppContext";
 import { GrainOverlay } from "@/components/ui/GrainOverlay";
